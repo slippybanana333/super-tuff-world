@@ -17,7 +17,7 @@ import ancient_jigsaw as JG
 import furn as F
 from ancient_model import w, S, G, C, OUT
 
-SEED = 3
+SEED = 5
 SOLID_SKIP = ("air", "water", "lava", "carpet", "candle", "lantern", "torch", "sign", "banner", "button", "lever", "rail",
               "pressure_plate", "skull", "head", "pot", "vine", "lichen", "fire", "redstone_wire", "snow", "sculk_vein", "chain")
 def full(b):
@@ -54,7 +54,8 @@ def edit_state(s, x, y, z):
     return s
 
 def place_city(seed, edits=True):
-    ps = JG.generate(seed)          # the exact vanilla layout for this seed
+    # vanilla layout for this seed, with the ruin-shaped buildings left out of the pool (whole buildings take their place)
+    ps = JG.generate(seed, exclude=("structures/tall_ruin", "structures/medium_ruin", "structures/small_ruin", "structures/large_ruin") if edits else ())
     if edits:                       # ruined wall pieces -> their intact twins (same size, same joints)
         for p in ps:
             if "/ruined_" in p["name"]:
@@ -110,70 +111,192 @@ def cover_height(x, y, z, maxh=7):
             return k
     return None
 
+PASS = ("air", "cave_air", "carpet", "candle", "torch", "sign", "button", "pressure_plate", "rail", "vine", "lichen",
+        "sculk_vein", "short_grass", "fern", "redstone_wire", "snow")
+def passable(b):
+    n = b.split("[")[0]
+    if n in ("air", "cave_air"):
+        return True
+    return any(k in n for k in PASS[2:]) and "pressure_plate" not in n or n.endswith("_carpet")
+def standable(x, y, z):
+    """feet at y+1: solid-ish floor at y, two passable cells above"""
+    return walk_floor(G(x, y, z)) and passable(G(x, y + 1, z)) and passable(G(x, y + 2, z))
+
+def walk(start, area, ylo=-52, yhi=-18):
+    """BFS over standable cells (floor y): 4-neighbours, step up/down 1 (with headroom). -> set of (x, y, z)"""
+    x0, z0, x1, z1 = area
+    seen = {start}; q = collections.deque([start])
+    while q:
+        x, y, z = q.popleft()
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, nz = x + dx, z + dz
+            if not (x0 <= nx <= x1 and z0 <= nz <= z1):
+                continue
+            for dy in (0, 1, -1):
+                ny = y + dy
+                if (nx, ny, nz) in seen or not (ylo <= ny <= yhi):
+                    continue
+                if dy == 1 and not passable(G(x, y + 3, z)):
+                    continue
+                if dy == -1 and not passable(G(nx, ny + 3, nz)):
+                    continue
+                if standable(nx, ny, nz):
+                    seen.add((nx, ny, nz)); q.append((nx, ny, nz)); break
+    return seen
+
+def city_area(ps, pad=12):
+    return (min(p["box"][0] for p in ps) - pad, min(p["box"][2] for p in ps) - pad,
+            max(p["box"][3] for p in ps) + pad, max(p["box"][5] for p in ps) + pad)
+
+def walk_report(ps, start, label=""):
+    R = walk(start, city_area(ps))
+    pieces = [p for p in ps if p["name"].startswith("ancient_city/structures/") and "pillar" not in p["name"] and "statue" not in p["name"]]
+    miss = []
+    for p in pieces:
+        x0, y0, z0, x1, y1, z1 = p["box"]
+        if not any(x0 <= x <= x1 and z0 <= z <= z1 and y0 - 1 <= y <= y1 for (x, y, z) in R):
+            miss.append(p["name"].split("/")[-1] + str(p["box"][:3]))
+    print(f"walk {label}: {len(R)} cells reachable; structures unreachable: {len(miss)} {miss[:6]}")
+    return R, miss
+
+HOME_CHESTS = [[("bread", 7), ("cooked_cod", 4), ("glow_berries", 14), ("candle", 4), ("torch", 12)],
+               [("baked_potato", 6), ("dried_kelp", 11), ("paper", 9), ("book", 3), ("feather", 4), ("ink_sac", 2)],
+               [("wheat_seeds", 16), ("bone_meal", 8), ("carrot", 10), ("cyan_wool", 6), ("orange_wool", 4)],
+               [("coal", 18), ("iron_ingot", 5), ("copper_ingot", 12), ("flint_and_steel", 1), ("shears", 1)],
+               [("mushroom_stew", 2), ("brown_mushroom", 9), ("red_mushroom", 6), ("glass_bottle", 5), ("honey_bottle", 2)],
+               [("string", 9), ("leather", 6), ("white_wool", 8), ("lead", 2), ("name_tag", 1)],
+               [("stone_pickaxe", 1), ("stone_axe", 1), ("cobbled_deepslate", 40), ("ladder", 8), ("oak_planks", 24)],
+               [("amethyst_shard", 5), ("echo_shard", 1), ("spyglass", 1), ("map", 1), ("compass", 1)]]
+PANTRY = [("glow_berries", 22), ("bread", 9), ("dried_kelp_block", 3), ("cooked_mutton", 6), ("potato", 18), ("beetroot", 12)]
+
+def enclosed(x, y, z, reach=6, need=6):
+    """walls (full blocks at head height) within `reach` in at least `need` of the 8 directions"""
+    k = 0
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+        for i in range(1, reach + 1):
+            if full(G(x + dx * i, y + 2, z + dz * i)):
+                k += 1; break
+    return k >= need
+
+def rooms_of(p):
+    """covered standable cells of a structure piece, split into same-level 4-connected rooms"""
+    x0, y0, z0, x1, y1, z1 = p["box"]
+    cells = set()
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            for y in range(y0, y1 - 1):
+                if standable(x, y, z) and (cover_height(x, y + 1, z) is not None or enclosed(x, y, z)):
+                    cells.add((x, y, z))
+    out = []
+    while cells:
+        c0 = cells.pop(); comp = {c0}; q = [c0]
+        while q:
+            x, y, z = q.pop()
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y, z + dz)
+                if n in cells:
+                    cells.remove(n); comp.add(n); q.append(n)
+        out.append(comp)
+    return out
+
+def connected(cells):
+    if not cells:
+        return True
+    c0 = next(iter(cells)); seen = {c0}; q = [c0]
+    while q:
+        x, y, z = q.pop()
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y, z + dz)
+            if n in cells and n not in seen:
+                seen.add(n); q.append(n)
+    return len(seen) == len(cells)
+
 def furnish(ps, seed=5):
-    """beds / chests / tables / crafting / carpets in covered rooms of the structure pieces (not walls/centre)"""
+    """lived-in homes: every covered room of a vanilla building gets a kit against its walls; nothing may cut a room
+    in two or stand in a doorway (a cell with an open neighbour outside the room)"""
     rnd = random.Random(seed)
-    placed = collections.Counter()
+    placed = collections.Counter(); nrooms = 0
     for p in ps:
         if not p["name"].startswith("ancient_city/structures/"):
             continue
-        x0, y0, z0, x1, y1, z1 = p["box"]
-        # candidate cells: walkable floor, 2 air above, covered within 7, wall on one side
-        cells = []
-        for x in range(x0, x1 + 1):
-            for z in range(z0, z1 + 1):
-                for y in range(y0, y1):
-                    if walk_floor(G(x, y, z)) and is_air(G(x, y + 1, z)) and is_air(G(x, y + 2, z)):
-                        ch = cover_height(x, y + 1, z)
-                        if ch is None:
-                            continue
-                        walls = [d for d, (dx, dz) in (("north", (0, -1)), ("south", (0, 1)), ("west", (-1, 0)), ("east", (1, 0)))
-                                 if full(G(x + dx, y + 1, z + dz))]
-                        open_n = sum(1 for (dx, dz) in ((0, -1), (0, 1), (-1, 0), (1, 0))
-                                     if is_air(G(x + dx, y + 1, z + dz)) and is_air(G(x + dx, y + 2, z + dz)) and walk_floor(G(x + dx, y, z + dz)))
-                        cells.append((x, y, z, walls, open_n, ch))
-        if not cells:
-            continue
-        rnd.shuffle(cells)
-        used = set(); k = 0
-        budget = max(2, len(cells) // 9)
-        for (x, y, z, walls, open_n, ch) in cells:
-            if k >= budget:
-                break
-            if not walls or open_n < 2 or (x, z) in used or any((x + dx, z + dz) in used for dx in (-1, 0, 1) for dz in (-1, 0, 1)):
+        for room in rooms_of(p):
+            if len(room) < 6:
                 continue
-            wall = walls[0]; face = AM.OPP[wall]
-            dx, dz = AM.D[face]
-            kind = ["bed", "chest", "table", "craft", "barrel", "bed", "chest", "shelf"][k % 8]
-            if kind == "bed":
-                # head against the wall, foot one step out; need the foot cell free and open
-                fx, fz = x + dx, z + dz
-                if not (is_air(G(fx, y + 1, fz)) and walk_floor(G(fx, y, fz)) and is_air(G(fx, y + 2, fz))):
-                    continue
-                S(x, y + 1, z, f"cyan_bed[facing={wall},occupied=false,part=head]")
-                S(fx, y + 1, fz, f"cyan_bed[facing={wall},occupied=false,part=foot]")
-                used |= {(x, z), (fx, fz)}
-            elif kind == "chest":
-                F.chest(w, C + x, y + 1, C + z, face, LIVED[rnd.randrange(len(LIVED))], rnd.randrange(999))
-                used.add((x, z))
-            elif kind == "barrel":
-                F.chest(w, C + x, y + 1, C + z, face, [("glow_berries", 10), ("bread", 5), ("dried_kelp", 12)], rnd.randrange(999), kind="barrel")
-                used.add((x, z))
-            elif kind == "table":
-                S(x, y + 1, z, "spruce_fence"); S(x, y + 2, z, "spruce_pressure_plate[powered=false]")
-                used.add((x, z))
-            elif kind == "craft":
-                S(x, y + 1, z, rnd.choice(["crafting_table", "smoker[facing=%s,lit=false]" % face, "furnace[facing=%s,lit=false]" % face,
-                                           "loom[facing=%s]" % face, "cartography_table"]))
-                used.add((x, z))
-            else:
-                S(x, y + 1, z, "bookshelf"); used.add((x, z))
-            placed[kind] += 1; k += 1
-        # a rug of carpet on remaining covered open floor cells
-        for (x, y, z, walls, open_n, ch) in cells:
-            if (x, z) not in used and is_air(G(x, y + 1, z)) and rnd.random() < 0.35 and full(G(x, y, z)):
-                S(x, y + 1, z, "cyan_carpet" if (x + z) % 4 else "orange_carpet"); placed["carpet"] += 1
-    print("furnish:", dict(placed))
+            nrooms += 1
+            free = set(room); reserved = set()
+            def door(c):
+                x, y, z = c
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (x + dx, y, z + dz)
+                    if n not in room and any(standable(x + dx, y + dy, z + dz) for dy in (-1, 0, 1)):
+                        return True
+                return False
+            def wall_dirs(c):
+                x, y, z = c
+                return [d for d, (dx, dz) in AM.D.items() if full(G(x + dx, y + 1, z + dz)) and full(G(x + dx, y + 2, z + dz))]
+            def take(cs):
+                if any(c not in free or c in reserved or door(c) for c in cs):
+                    return False
+                rest = free - set(cs)
+                if not connected(rest):
+                    return False
+                free.difference_update(cs); return True
+            def spot():
+                cand = [c for c in free if c not in reserved and wall_dirs(c) and not door(c)]
+                rnd.shuffle(cand)
+                for c in cand:
+                    wd = wall_dirs(c)[0]; face = AM.OPP[wd]; dx, dz = AM.D[face]
+                    front = (c[0] + dx, c[1], c[2] + dz)
+                    if front in free:
+                        yield c, wd, face, front
+            area = len(room)
+            kit = ["bed"] * max(1, min(4, area // 14)) + ["chest", "craft", "cook", "table", "barrel", "shelf", "plant"]
+            if area > 40:
+                kit += ["chest", "table", "lectern", "plant"]
+            for item in kit:
+                for c, wd, face, front in spot():
+                    x, y, z = c
+                    if item == "bed":
+                        if not take([c, front]):
+                            continue
+                        col = rnd.choice(["cyan", "light_blue", "orange", "white", "gray"])
+                        S(x, y + 1, z, f"{col}_bed[facing={wd},occupied=false,part=head]")
+                        S(front[0], y + 1, front[2], f"{col}_bed[facing={wd},occupied=false,part=foot]")
+                    elif item == "table":
+                        if not take([c]):
+                            continue
+                        S(x, y + 1, z, "spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]")
+                        S(x, y + 2, z, "spruce_pressure_plate[powered=false]")
+                        # chair in front of the table, back turned away from it
+                        if take([front]):
+                            S(front[0], y + 1, front[2], f"spruce_stairs[facing={face},half=bottom,shape=straight,waterlogged=false]")
+                    else:
+                        if not take([c]):
+                            continue
+                        if item == "chest":
+                            F.chest(w, C + x, y + 1, C + z, face, HOME_CHESTS[rnd.randrange(len(HOME_CHESTS))], rnd.randrange(999))
+                        elif item == "barrel":
+                            F.chest(w, C + x, y + 1, C + z, face, PANTRY, rnd.randrange(999), kind="barrel")
+                        elif item == "craft":
+                            S(x, y + 1, z, rnd.choice(["crafting_table", "cartography_table", "fletching_table", "smithing_table"]))
+                        elif item == "cook":
+                            S(x, y + 1, z, rnd.choice([f"smoker[facing={face},lit=false]", f"furnace[facing={face},lit=false]",
+                                                       f"blast_furnace[facing={face},lit=false]"]))
+                        elif item == "shelf":
+                            S(x, y + 1, z, "bookshelf")
+                            if passable(G(x, y + 2, z)) and full(G(x + AM.D[wd][0], y + 2, z + AM.D[wd][1])):
+                                S(x, y + 2, z, "bookshelf")
+                        elif item == "lectern":
+                            S(x, y + 1, z, f"lectern[facing={face},has_book=false,powered=false]")
+                        elif item == "plant":
+                            S(x, y + 1, z, rnd.choice(["potted_fern", "potted_azalea_bush", "potted_red_mushroom", "potted_crimson_roots"]))
+                    reserved.add(front); placed[item] += 1
+                    break
+            # rug: carpet on the free floor that is a full block
+            for (x, y, z) in free:
+                if full(G(x, y, z)) and passable(G(x, y + 1, z)) and is_air(G(x, y + 1, z)):
+                    S(x, y + 1, z, "cyan_carpet" if (x + z) % 5 else "orange_carpet"); placed["carpet"] += 1
+    print("furnish:", nrooms, "rooms", dict(placed))
 
 def lights(ps):
     """copper lanterns: hung under full-block cover, lamp posts in open plazas (spacing ~9)"""
@@ -255,8 +378,11 @@ def build(seed=SEED, edits=True):
     # keep the rock pillars out of the city footprint
     ps = place_city(seed, edits)
     if edits:
-        furnish(ps); lights(ps)
         place_tower(ps)
+        start = (AM.TX + 7, -51, AM.TZ)
+        R0, _ = walk_report(ps, start, "before furnishing")
+        furnish(ps); lights(ps)
+        R1, miss = walk_report(ps, start, "after furnishing + lights")
         AM.warden_vault(); vault_path(ps)
     print(f"build {time.time() - t0:.0f}s")
     return ps

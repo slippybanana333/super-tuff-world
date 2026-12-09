@@ -39,7 +39,12 @@ bash tools/setup.sh      # links /home/user/mesa-town -> lib/mesa-town, fetches 
 - Trial-spawner configs in 1.21.11 are identical to the copies used for Canyon City v2 (28 files).
 - All Hollowmere block names are valid in 1.21.11.
 
-## Open decisions (ask the user before the build)
+## Decisions (user, before the build)
+- 20k x 20k pre-generated; past the edge the world ends (world border, nothing generates outside).
+- WorldPainter layers for trees, caves, ores, grass.
+- Every building furnished and fixed up as lived-in; Hollowmere ruins rebuilt whole; mob-proof lighting.
+
+## Old open questions (answered above)
 - Whole 20k x 20k pre-generated (about 9-20 GB download) or a smaller pre-generated core?
 - Vegetation and caves through WorldPainter's layers (recommended) or bare terrain?
 - Hollowmere review: ruin-shaped vanilla buildings (tall_ruin, medium_ruin) kept as they are, or rebuilt whole?
