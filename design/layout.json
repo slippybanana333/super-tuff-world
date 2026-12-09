@@ -1,0 +1,44 @@
+{
+  "title": "Super Tuff World",
+  "size": 20000,
+  "spawn": {"x": 5200, "z": 5099, "note": "Canyon Cliff City main gate"},
+  "towns": [
+    {"name": "Canyon Cliff City", "x": 5200, "z": 4800, "size": 600, "ground_y": 70, "gate": [0, 299],
+     "schem": "/home/user/mesa-town/out/v2/canyon_city_v2.schem"}
+  ],
+  "regions": [
+    {"name": "Spawn Meadows",      "biome": "plains",          "x": 0,     "z": 600,   "r": 2600, "pin": true},
+    {"name": "Oakwood",            "biome": "forest",          "x": -2300, "z": 2000,  "r": 1800},
+    {"name": "Birchwood",          "biome": "birch_forest",    "x": 1900,  "z": -1300, "r": 1600},
+    {"name": "Darkwood",           "biome": "dark_forest",     "x": -3900, "z": -1200, "r": 1700, "pin": true},
+    {"name": "Pine Reach",         "biome": "taiga",           "x": -4300, "z": -4400, "r": 1900},
+    {"name": "Frostfields",        "biome": "snowy_plains",    "x": -6300, "z": -6700, "r": 2000},
+    {"name": "Spike Barrens",      "biome": "ice_spikes",      "x": -7300, "z": -4300, "r": 800},
+    {"name": "Whitefang Range",    "biome": "jagged_peaks",    "x": -1000, "z": -7300, "r": 2200, "pin": true},
+    {"name": "Frozen Crown",       "biome": "frozen_peaks",    "x": 2900,  "z": -7600, "r": 1800},
+    {"name": "Snowpine",           "biome": "snowy_taiga",     "x": 6000,  "z": -6300, "r": 1800},
+    {"name": "Stonewatch Hills",   "biome": "windswept_hills", "x": -400,  "z": -3700, "r": 1500},
+    {"name": "Highmeadow",         "biome": "meadow",          "x": 2000,  "z": -4400, "r": 1400},
+    {"name": "Cherry Vale",        "biome": "cherry_grove",    "x": 4400,  "z": -3700, "r": 1200, "pin": true},
+    {"name": "Sunplain",           "biome": "savanna",         "x": 5800,  "z": 700,   "r": 2000},
+    {"name": "Canyon Badlands",    "biome": "badlands",        "x": 5300,  "z": 4900,  "r": 2000, "town": true},
+    {"name": "Red Spires",         "biome": "eroded_badlands", "x": 7700,  "z": 7000,  "r": 1300, "pin": true},
+    {"name": "Mesa Woods",         "biome": "wooded_badlands", "x": 3000,  "z": 3100,  "r": 1100},
+    {"name": "Dunesea",            "biome": "desert",          "x": 700,   "z": 6300,  "r": 2300, "pin": true},
+    {"name": "Greenmire",          "biome": "swamp",           "x": -2900, "z": 4400,  "r": 1300},
+    {"name": "Rootmarsh",          "biome": "mangrove_swamp",  "x": -4200, "z": 6400,  "r": 1000},
+    {"name": "Tangle Jungle",      "biome": "jungle",          "x": -6200, "z": 4600,  "r": 1900, "pin": true},
+    {"name": "Westreach Sea",      "biome": "ocean",           "x": -9300, "z": -300,  "r": 2300},
+    {"name": "Coral Shallows",     "biome": "warm_ocean",      "x": -7800, "z": 8600,  "r": 1600},
+    {"name": "Moon Isle",          "biome": "mushroom_fields", "x": -7900, "z": 1900,  "r": 450, "pin": true},
+    {"name": "Eastern Sea",        "biome": "ocean",           "x": 9900,  "z": -1700, "r": 1500}
+  ],
+  "lakes": [
+    {"name": "Mirror Lake", "x": -700, "z": -1700, "r": 380}
+  ],
+  "rivers": [
+    {"name": "Silverrun",  "w0": 14, "w1": 55, "path": [[-1000, -6300], [-800, -3600], [-700, -1700], [-1500, 1400], [-2900, 4300], [-4200, 6400], [-5600, 9400]]},
+    {"name": "Copperflow", "w0": 14, "w1": 60, "path": [[2900, -6700], [2300, -4200], [3300, -1200], [5600, 1900], [7800, 2600], [9700, 2900]]},
+    {"name": "Pinewater",  "w0": 12, "w1": 45, "path": [[-4300, -5600], [-5600, -3200], [-7200, -2000], [-8400, -1200]]}
+  ]
+}

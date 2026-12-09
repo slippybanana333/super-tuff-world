@@ -1,0 +1,2 @@
+design/out/*.npy
+__pycache__/
