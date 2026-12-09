@@ -14,7 +14,7 @@ from nbtlib import tag
 DATA_VERSION = 4671                 # Minecraft 1.21.11
 MIN_Y, MAX_Y = -64, 320
 NSEC = (MAX_Y - MIN_Y) // 16        # 24 sections, Y -4..19
-RENAMES = {"grass": "short_grass"}  # names WorldPainter writes (DataVersion 2860) that changed by 1.21.11
+RENAMES = {"grass": "short_grass", "chain": "iron_chain"}  # names WorldPainter writes (DataVersion 2860) that changed by 1.21.11
 
 # ------------------------------------------------------------------ blockstate strings <-> NBT
 def state_to_nbt(s):

@@ -1,0 +1,32 @@
+// Super Tuff World terrain: WorldPainter headless.  wpscript tools/wp_world.js <config.json>
+// Needs tools/wphelper/classes on wpscript's classpath (tools/setup.sh adds "-classpath/a" to wpscript.vmoptions).
+// config: {height(png), biome_raw, zone_raw, w, h, out, name, shift:[x,z], water, platform,
+//          biomes:[{wp_id, terrain, frost, tree:[layer,level]|null}], caves:{Caves:n,...}, resources:n}
+var Files = java.nio.file.Files, Paths = java.nio.file.Paths;
+var C = JSON.parse(new java.lang.String(Files.readAllBytes(Paths.get(arguments[0])), "UTF-8"));
+var t0 = java.lang.System.currentTimeMillis();
+function log(s) { print(((java.lang.System.currentTimeMillis() - t0) / 1000).toFixed(1) + "s " + s); }
+var PM = Packages.org.pepsoft.worldpainter.plugins.PlatformManager.getInstance();
+var all = PM.getAllPlatforms(), P = null;
+for (var i = 0; i < all.size(); i++) if (all.get(i).id == C.platform) P = all.get(i);
+var hm = wp.getHeightMap().fromFile(C.height).go(); log("height loaded");
+var world = wp.createWorld().fromHeightMap(hm).withMapFormat(P).withLowerBuildLimit(-64).withUpperBuildLimit(320)
+    .fromLevels(0, 65535).toLevels(-64, 65471).shift(C.shift[0], C.shift[1]).withWaterLevel(C.water).go();
+hm = null; log("world created");
+var T = Java.type("org.pepsoft.worldpainter.Terrain"), L = Java.type("org.pepsoft.worldpainter.layers.Layer");
+function layer(n) { return wp.getLayer().withName(n).go(); }
+var n = C.biomes.length;
+var ids = Java.to(C.biomes.map(function (b) { return b.wp_id; }), "int[]");
+var ter = Java.to(C.biomes.map(function (b) { return T.valueOf(b.terrain); }), "org.pepsoft.worldpainter.Terrain[]");
+var fro = Java.to(C.biomes.map(function (b) { return !!b.frost; }), "boolean[]");
+var tl = Java.to(C.biomes.map(function (b) { return b.tree ? layer(b.tree[0]) : null; }), "org.pepsoft.worldpainter.layers.Layer[]");
+var tv = Java.to(C.biomes.map(function (b) { return b.tree ? b.tree[1] : 0; }), "int[]");
+var cn = Object.keys(C.caves);
+var cl = Java.to(cn.map(function (k) { return layer(k); }), "org.pepsoft.worldpainter.layers.Layer[]");
+var cv = Java.to(cn.map(function (k) { return C.caves[k]; }), "int[]");
+var Paint = Java.type("stw.Paint");
+log(Paint.paint(world, C.biome_raw, C.zone_raw, C.w, C.h, C.shift[0], C.shift[1], ids, ter, fro, tl, tv, cl, cv, layer("Resources"), C.resources));
+var rt = java.lang.Runtime.getRuntime(); log("heap MB " + Math.round((rt.totalMemory() - rt.freeMemory()) / 1048576));
+world.setName(C.name);
+wp.exportWorld(world).toDirectory(C.out).go();
+log("exported");

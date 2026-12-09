@@ -1,0 +1,48 @@
+{
+ "size": 20000,
+ "origin": [
+  -10000,
+  -10000
+ ],
+ "names": [
+  "plains",
+  "forest",
+  "birch_forest",
+  "dark_forest",
+  "taiga",
+  "snowy_taiga",
+  "snowy_plains",
+  "ice_spikes",
+  "jagged_peaks",
+  "frozen_peaks",
+  "windswept_hills",
+  "meadow",
+  "cherry_grove",
+  "savanna",
+  "badlands",
+  "eroded_badlands",
+  "wooded_badlands",
+  "desert",
+  "swamp",
+  "mangrove_swamp",
+  "jungle",
+  "mushroom_fields",
+  "ocean",
+  "deep_ocean",
+  "warm_ocean",
+  "river",
+  "beach",
+  "snowy_beach"
+ ],
+ "maze_fix": {
+  "carved_blocks": 228658,
+  "pocket_cells": 254578,
+  "clearing_cells": 286259,
+  "clearing_reached": 286151,
+  "ring_floor": 13636802,
+  "ring_floor_reached": 13382224
+ },
+ "hmin": -44,
+ "hmax": 281,
+ "secs": 508
+}

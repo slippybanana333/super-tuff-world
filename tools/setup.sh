@@ -13,3 +13,13 @@ if [ ! -x /opt/wp-dl/worldpainter/wpscript ]; then
   tar xzf "worldpainter_${WP}.tar.gz"
 fi
 echo "ready: wpscript at /opt/wp-dl/worldpainter/wpscript"
+
+# helpers: C flood/slope tools (maze walk fix) and the WorldPainter painting helper on wpscript's classpath
+gcc -O2 -o "$REPO/tools/flood" "$REPO/tools/flood.c"
+gcc -O2 -o "$REPO/tools/slopelimit" "$REPO/tools/slopelimit.c"
+WPLIB=/opt/wp-dl/worldpainter/lib
+javac -nowarn --release 17 -cp "$(ls $WPLIB/*.jar | tr '\n' ':')" -d "$REPO/tools/wphelper/classes" "$REPO/tools/wphelper/stw/Paint.java"
+VMO=/opt/wp-dl/worldpainter/wpscript.vmoptions
+grep -q -- "-Xmx" "$VMO" || echo "-Xmx13g" >> "$VMO"
+grep -q wphelper "$VMO" || echo "-classpath/a $REPO/tools/wphelper/classes" >> "$VMO"
+echo "helpers built"

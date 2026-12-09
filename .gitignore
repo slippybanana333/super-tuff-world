@@ -4,3 +4,6 @@ lib/mesa-town/out/
 design/out/*.npy
 tools/flood
 tools/slopelimit
+tools/wphelper/classes/
+design/out/world/*.raw
+design/out/world/*.png
