@@ -66,10 +66,18 @@ def connect_rooms(w, rooms, compute_reach, rounds=6):
             return len(bad)
     return -1
 
+CITY_AREA = [None]           # bool [x, 1, z]: inside the outer wall (r < 256), set by build_all
 def build_all():
     import city, features as FE, cityint as CI, checks2 as C2
     info = FE.build(city.w, city)
     rooms = CI.build(city.w, city.BLD)
     left = connect_rooms(city.w, rooms, C2.compute_reach)
     CI.STATS["access_doors"] = len(FIXES); CI.STATS["still_unreachable_after_fix"] = left
+    # mob-proof lighting inside the outer wall (players live here): lanterns by walls, invisible light blocks elsewhere
+    import numpy as np, lighting as LG
+    reach, _ = C2.compute_reach(city.w)
+    W, H, L = city.w.v.shape
+    X, Z = np.meshgrid(np.arange(W), np.arange(L), indexing="ij")
+    CITY_AREA[0] = (np.hypot(X - 300, Z - 300) < 256)[:, None, :]
+    CI.STATS["lanterns_added"], CI.STATS["light_blocks_added"] = LG.fix(city.w, CITY_AREA[0], reach, log=lambda m: None)
     return city, info, rooms

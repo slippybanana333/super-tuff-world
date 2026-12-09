@@ -72,7 +72,7 @@ def run(city, info, rooms, verbose=True):
     w = city.w
     v, pal, ymin = w.v, w.pal, w.ymin
     W, H, L = v.shape
-    VALID = set(open("/home/user/mesa-town/blocknames.txt").read().split()) | {"air", "water", "lava", "cave_air", "piston_head", "moving_piston"}
+    VALID = set(open("/home/user/mesa-town/blocknames.txt").read().split()) | {"air", "water", "lava", "cave_air", "piston_head", "moving_piston", "light"}
     fails = collections.defaultdict(list)
     def F(cat, msg): fails[cat].append(msg)
     get = w.get
@@ -328,6 +328,12 @@ def run(city, info, rooms, verbose=True):
             for m in lst[:8]:
                 print("        ", m)
         print("TOTAL FAILURES:", total, "| rooms:", len(rooms), "| block entities:", len(w.be), "| entities:", len(w.ents))
+    # mob-proofing: no spawnable cell with block light 0 inside the outer wall
+    import lighting as LG, pipeline as PL
+    if PL.CITY_AREA[0] is not None:
+        d, _ = LG.dark_cells(w, PL.CITY_AREA[0])
+        for (x, y, z) in list(zip(*np.nonzero(d)))[:20]:
+            F("dark spawnable cell (mobs can spawn)", (int(x), int(y) + ymin, int(z)))
     return fails, reach
 
 if __name__ == "__main__":

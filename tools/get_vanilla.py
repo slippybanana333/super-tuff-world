@@ -2,8 +2,7 @@
 and unpack the inner jar. Usage: python3 tools/get_vanilla.py [version]  -> prints the inner jar path.
 Cache: ~/.cache/super-tuff-world/<version>/"""
 import hashlib, io, json, os, sys, urllib.request, zipfile
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.21.11"
-CACHE = os.path.expanduser(f"~/.cache/super-tuff-world/{VERSION}")
+VERSION = "1.21.11"          # the user's server version
 def get(url): return urllib.request.urlopen(url, timeout=120).read()
 def jar_path(version=VERSION):
     cache = os.path.expanduser(f"~/.cache/super-tuff-world/{version}")
@@ -23,6 +22,6 @@ def jar_path(version=VERSION):
     open(inner, "wb").write(z.read(nested[0]) if nested else data)
     return inner
 if __name__ == "__main__":
-    p = jar_path()
+    p = jar_path(sys.argv[1] if len(sys.argv) > 1 else VERSION)
     vj = json.loads(zipfile.ZipFile(p).read("version.json"))
     print(p); print("world_version (DataVersion):", vj["world_version"], "name:", vj["name"])

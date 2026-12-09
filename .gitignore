@@ -2,3 +2,5 @@ __pycache__/
 graphify-out/
 lib/mesa-town/out/
 design/out/*.npy
+tools/flood
+tools/slopelimit
