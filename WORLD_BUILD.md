@@ -48,3 +48,16 @@ bash tools/setup.sh      # links /home/user/mesa-town -> lib/mesa-town, fetches 
 - Whole 20k x 20k pre-generated (about 9-20 GB download) or a smaller pre-generated core?
 - Vegetation and caves through WorldPainter's layers (recommended) or bare terrain?
 - Hollowmere review: ruin-shaped vanilla buildings (tall_ruin, medium_ruin) kept as they are, or rebuilt whole?
+
+## Pipeline as built (session 2)
+| step | script | notes |
+|---|---|---|
+| maps | `design/world_maps.py` | 1 block/px, 20000², ~8.5 min on 4 cores; includes the maze walk fix (`design/maze_fix.py`) |
+| config | `design/world_config.py` | biome -> WorldPainter biome id, terrain, frost, tree layer |
+| terrain | `tools/wp_world.js` + `tools/wphelper/stw/Paint.java` | heightmap import, per-pixel paint, export |
+| builds | `design/world_stamp.py` | Canyon Cliff City + Hollowmere written into the region files |
+| level.dat | `tools/finish_level.py` | 20k border, void generator outside, spawn (0, 71, 0) |
+| all | `tools/build_world.sh [work_dir]` | |
+
+Maze walk check: all passage floor in the maze ring and the centre clearing is reachable from outside (|step| <= 1);
+228,658 blocks carved into ramps (max 14 deep), 254,578 sealed pocket cells filled solid.
