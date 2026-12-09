@@ -1,4 +1,4 @@
-# Ancient city "Hollowmere" + sinkhole access: PLAN (draft, awaiting approval)
+# Ancient city "Hollowmere" + sinkhole access: PLAN (approved with changes; 3D model in ancient_model.py)
 
 Nothing is built. After approval: 3D model / renders only, no world build.
 
@@ -62,3 +62,13 @@ Nothing is built. After approval: 3D model / renders only, no world build.
 - **Deep_dark biome.** Placing it underground needs 3D biomes in the export. I have not yet checked whether WorldPainter
   can do this; if it can't, a post-processing step does it.
 - **No live testing.** Nothing has been tested in a live game.
+
+## Decisions (user)
+- **Access:** only the bubble-column Descent Tower (soul sand up, magma down), running from the city floor (y -50) to the surface (y 71).
+  A short bridge links it to the south rim. Roads, the leap of faith and other access options are dropped.
+- **Warden room:** ONE sculk shrieker (can_summon) and no sensors. Without sensors it only fires if a player steps on it,
+  or if a player brings a sculk sensor within 8 blocks and the wool doesn't block it.
+- **Palette 2:** deepslate + copper. All copper is waxed so it stays the same colour. Roofs grade from verdigris at the eaves
+  to bright copper at the ridge, with lightning-rod finials and copper lanterns.
+- **Portal:** the vanilla ancient-city centrepiece (ancient_city/city_center/city_center_1), copied block for block from
+  the game jar. Its one sculk sensor is replaced by chiseled deepslate. A moat ring with 4 bridges surrounds it.
