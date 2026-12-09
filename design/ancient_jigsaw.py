@@ -3,10 +3,10 @@ server jar), following the vanilla jigsaw rules: start pool + city_anchor at y -
 rigid pieces placed in free space (inside the parent's box when the connection point is inside it, else in the
 global box), weighted shuffled candidates, shuffled rotations, empty elements stop a connector.
 Processors (degradation) are NOT applied: the city comes out intact."""
-import gzip, io, json, random, zipfile
+import gzip, io, json, os, random, sys, zipfile
 import nbtlib
 
-JAR = "/tmp/claude-0/s/735413396688/scratchpad/mc/inner/META-INF/versions/26.4/server-26.4.jar"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import get_vanilla; JAR = get_vanilla.jar_path()  # MC 1.21.11 (the server version)
 _Z = None
 def Z():
     global _Z
@@ -57,8 +57,8 @@ def template(loc):
     f = nbtlib.File.parse(io.BytesIO(gzip.decompress(Z().read(f"data/minecraft/structure/{loc}.nbt"))))
     pal = []
     for p in f["palette"]:
-        n = str(p["id"]).replace("minecraft:", "")
-        pr = p.get("properties")
+        n = str(p["id"] if "id" in p else p["Name"]).replace("minecraft:", "")   # 26.x: id/properties, 1.21: Name/Properties
+        pr = p.get("properties", p.get("Properties"))
         if pr:
             n += "[" + ",".join(f"{k}={pr[k]}" for k in sorted(pr)) + "]"
         pal.append(n)

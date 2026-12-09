@@ -1,2 +1,4 @@
-design/out/*.npy
 __pycache__/
+graphify-out/
+lib/mesa-town/out/
+design/out/*.npy

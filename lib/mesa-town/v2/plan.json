@@ -1,0 +1,9295 @@
+{
+ "N": 600,
+ "C": 300,
+ "R_UP": 104,
+ "Y_UP": 42,
+ "R_MID": 182,
+ "Y_MID": 20,
+ "R_SLUM": 252,
+ "CASTLE": 31,
+ "MOAT": [
+  33,
+  37
+ ],
+ "features": [
+  {
+   "kind": "castle",
+   "label": "Castle",
+   "rect": [
+    269,
+    269,
+    331,
+    331
+   ]
+  },
+  {
+   "kind": "ramp",
+   "label": "Upper ramp (flight 1)",
+   "rect": [
+    304,
+    404,
+    324,
+    408
+   ]
+  },
+  {
+   "kind": "ramp",
+   "label": "Upper ramp (flight 2)",
+   "rect": [
+    276,
+    409,
+    296,
+    413
+   ]
+  },
+  {
+   "kind": "ramp",
+   "label": "Main ramp (flight 1)",
+   "rect": [
+    304,
+    482,
+    324,
+    486
+   ]
+  },
+  {
+   "kind": "ramp",
+   "label": "Main ramp (flight 2)",
+   "rect": [
+    276,
+    487,
+    296,
+    491
+   ]
+  },
+  {
+   "kind": "gate",
+   "label": "Main Gatehouse",
+   "rect": [
+    291,
+    473,
+    309,
+    481
+   ]
+  },
+  {
+   "kind": "gate",
+   "label": "Upper Gate",
+   "rect": [
+    293,
+    397,
+    307,
+    403
+   ]
+  },
+  {
+   "kind": "gate",
+   "label": "Castle Gatehouse + drawbridge",
+   "rect": [
+    293,
+    329,
+    307,
+    338
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    474,
+    296,
+    482,
+    304
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    451,
+    385,
+    459,
+    393
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    385,
+    451,
+    393,
+    459
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    207,
+    451,
+    215,
+    459
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    141,
+    385,
+    149,
+    393
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    118,
+    296,
+    126,
+    304
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    141,
+    207,
+    149,
+    215
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    207,
+    141,
+    215,
+    149
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    296,
+    118,
+    304,
+    126
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    385,
+    141,
+    393,
+    149
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Outer wall tower",
+   "rect": [
+    451,
+    207,
+    459,
+    215
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    397,
+    297,
+    403,
+    303
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    368,
+    368,
+    374,
+    374
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    226,
+    368,
+    232,
+    374
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    197,
+    297,
+    203,
+    303
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    226,
+    226,
+    232,
+    232
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    297,
+    197,
+    303,
+    203
+   ]
+  },
+  {
+   "kind": "tower",
+   "label": "Inner wall tower",
+   "rect": [
+    368,
+    226,
+    374,
+    232
+   ]
+  },
+  {
+   "kind": "villa",
+   "label": "courtyard villa",
+   "rect": [
+    283,
+    370,
+    294,
+    380
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "terraced villa",
+   "rect": [
+    261,
+    363,
+    275,
+    375
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "tower villa",
+   "rect": [
+    243,
+    350,
+    257,
+    363
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (hip roof)",
+   "rect": [
+    229,
+    334,
+    243,
+    347
+   ],
+   "tier": "upper",
+   "front": "east"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (gable roof)",
+   "rect": [
+    220,
+    314,
+    234,
+    328
+   ],
+   "tier": "upper",
+   "front": "east"
+  },
+  {
+   "kind": "villa",
+   "label": "palazzo with loggia",
+   "rect": [
+    216,
+    293,
+    230,
+    306
+   ],
+   "tier": "upper",
+   "front": "east"
+  },
+  {
+   "kind": "villa",
+   "label": "courtyard villa",
+   "rect": [
+    220,
+    272,
+    234,
+    284
+   ],
+   "tier": "upper",
+   "front": "east"
+  },
+  {
+   "kind": "villa",
+   "label": "terraced villa",
+   "rect": [
+    229,
+    251,
+    243,
+    265
+   ],
+   "tier": "upper",
+   "front": "east"
+  },
+  {
+   "kind": "villa",
+   "label": "tower villa",
+   "rect": [
+    243,
+    236,
+    257,
+    248
+   ],
+   "tier": "upper",
+   "front": "south"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (hip roof)",
+   "rect": [
+    261,
+    224,
+    275,
+    236
+   ],
+   "tier": "upper",
+   "front": "south"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (gable roof)",
+   "rect": [
+    282,
+    217,
+    296,
+    231
+   ],
+   "tier": "upper",
+   "front": "south"
+  },
+  {
+   "kind": "villa",
+   "label": "palazzo with loggia",
+   "rect": [
+    303,
+    217,
+    317,
+    231
+   ],
+   "tier": "upper",
+   "front": "south"
+  },
+  {
+   "kind": "villa",
+   "label": "courtyard villa",
+   "rect": [
+    324,
+    223,
+    338,
+    237
+   ],
+   "tier": "upper",
+   "front": "south"
+  },
+  {
+   "kind": "villa",
+   "label": "terraced villa",
+   "rect": [
+    342,
+    236,
+    356,
+    249
+   ],
+   "tier": "upper",
+   "front": "south"
+  },
+  {
+   "kind": "villa",
+   "label": "tower villa",
+   "rect": [
+    356,
+    252,
+    370,
+    264
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (hip roof)",
+   "rect": [
+    365,
+    272,
+    379,
+    285
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (gable roof)",
+   "rect": [
+    368,
+    292,
+    382,
+    306
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "palazzo with loggia",
+   "rect": [
+    365,
+    314,
+    379,
+    328
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "courtyard villa",
+   "rect": [
+    356,
+    334,
+    370,
+    348
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "terraced villa",
+   "rect": [
+    343,
+    351,
+    356,
+    362
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "tower villa",
+   "rect": [
+    324,
+    362,
+    338,
+    376
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "manor (hip roof)",
+   "rect": [
+    306,
+    375,
+    316,
+    383
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "plaza",
+   "label": "Fountain garden",
+   "rect": [
+    344,
+    344,
+    350,
+    350
+   ]
+  },
+  {
+   "kind": "plaza",
+   "label": "Fountain garden",
+   "rect": [
+    250,
+    250,
+    256,
+    256
+   ]
+  },
+  {
+   "kind": "plaza",
+   "label": "Fountain garden",
+   "rect": [
+    344,
+    250,
+    350,
+    256
+   ]
+  },
+  {
+   "kind": "villa",
+   "label": "tower villa",
+   "rect": [
+    345,
+    369,
+    353,
+    377
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "town mansion",
+   "rect": [
+    383,
+    272,
+    391,
+    281
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "town mansion",
+   "rect": [
+    360,
+    352,
+    369,
+    362
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "town mansion",
+   "rect": [
+    283,
+    385,
+    291,
+    393
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "town mansion",
+   "rect": [
+    324,
+    380,
+    332,
+    388
+   ],
+   "tier": "upper",
+   "front": "north"
+  },
+  {
+   "kind": "villa",
+   "label": "tower villa",
+   "rect": [
+    377,
+    333,
+    385,
+    341
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "villa",
+   "label": "palazzo with loggia",
+   "rect": [
+    227,
+    351,
+    236,
+    359
+   ],
+   "tier": "upper",
+   "front": "east"
+  },
+  {
+   "kind": "villa",
+   "label": "town mansion",
+   "rect": [
+    383,
+    313,
+    391,
+    322
+   ],
+   "tier": "upper",
+   "front": "west"
+  },
+  {
+   "kind": "church",
+   "label": "Cathedral of the Sun",
+   "rect": [
+    411,
+    254,
+    429,
+    286
+   ],
+   "tier": "mid",
+   "front": "east"
+  },
+  {
+   "kind": "market",
+   "label": "Market square (12 stalls + well)",
+   "rect": [
+    144,
+    223,
+    165,
+    240
+   ],
+   "tier": "mid",
+   "front": "north"
+  },
+  {
+   "kind": "farm",
+   "label": "Farms (wheat/carrots/potatoes)",
+   "rect": [
+    238,
+    137,
+    259,
+    149
+   ],
+   "tier": "mid",
+   "front": "north"
+  },
+  {
+   "kind": "farm",
+   "label": "Orchard + beehives",
+   "rect": [
+    345,
+    142,
+    364,
+    154
+   ],
+   "tier": "mid",
+   "front": "west"
+  },
+  {
+   "kind": "plaza",
+   "label": "Barracks + training yard",
+   "rect": [
+    229,
+    443,
+    248,
+    456
+   ],
+   "tier": "mid",
+   "front": "west"
+  },
+  {
+   "kind": "plaza",
+   "label": "Inn + stables",
+   "rect": [
+    352,
+    443,
+    369,
+    456
+   ],
+   "tier": "mid",
+   "front": "east"
+  },
+  {
+   "kind": "hall",
+   "label": "Guild hall",
+   "rect": [
+    177,
+    335,
+    192,
+    348
+   ],
+   "tier": "mid",
+   "front": "north"
+  },
+  {
+   "kind": "hall",
+   "label": "Bathhouse",
+   "rect": [
+    399,
+    355,
+    412,
+    366
+   ],
+   "tier": "mid",
+   "front": "north"
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    306,
+    182,
+    312,
+    188
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 1,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    451,
+    271,
+    457,
+    277
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "hip",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    411,
+    306,
+    417,
+    312
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "smithy",
+   "rect": [
+    148,
+    310,
+    154,
+    316
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    307,
+    412,
+    313,
+    418
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    277,
+    465,
+    283,
+    471
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    465,
+    319,
+    471,
+    325
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "bakery",
+   "rect": [
+    465,
+    278,
+    471,
+    284
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "tavern",
+   "rect": [
+    170,
+    314,
+    176,
+    320
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "apothecary",
+   "rect": [
+    450,
+    287,
+    458,
+    294
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    170,
+    279,
+    176,
+    285
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    145,
+    287,
+    153,
+    294
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "tailor",
+   "rect": [
+    129,
+    279,
+    135,
+    285
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "mapmaker",
+   "rect": [
+    287,
+    148,
+    293,
+    154
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    167,
+    288,
+    173,
+    294
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    182,
+    306,
+    188,
+    312
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    269,
+    130,
+    275,
+    136
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "mason",
+   "rect": [
+    325,
+    464,
+    331,
+    470
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "butcher",
+   "rect": [
+    315,
+    170,
+    321,
+    176
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    279,
+    170,
+    285,
+    176
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "library",
+   "rect": [
+    268,
+    444,
+    274,
+    450
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "general store",
+   "rect": [
+    306,
+    145,
+    312,
+    151
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    287,
+    182,
+    293,
+    188
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 1,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "potter",
+   "rect": [
+    306,
+    452,
+    312,
+    458
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "glassblower",
+   "rect": [
+    450,
+    306,
+    456,
+    312
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    149,
+    320,
+    155,
+    326
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    319,
+    148,
+    327,
+    155
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 1,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    288,
+    449,
+    294,
+    455
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "weaver",
+   "rect": [
+    183,
+    288,
+    189,
+    294
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "cobbler",
+   "rect": [
+    322,
+    450,
+    329,
+    457
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "carpenter",
+   "rect": [
+    288,
+    167,
+    294,
+    173
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "jeweller",
+   "rect": [
+    430,
+    315,
+    436,
+    321
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "spice merchant",
+   "rect": [
+    129,
+    315,
+    135,
+    321
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    445,
+    319,
+    451,
+    325
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "candlemaker",
+   "rect": [
+    431,
+    306,
+    437,
+    312
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "tannery",
+   "rect": [
+    315,
+    424,
+    321,
+    430
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    149,
+    274,
+    155,
+    280
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    130,
+    325,
+    136,
+    331
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "bookbinder",
+   "rect": [
+    279,
+    129,
+    285,
+    135
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "cooper",
+   "rect": [
+    277,
+    142,
+    283,
+    148
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    279,
+    430,
+    285,
+    436
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "herbalist",
+   "rect": [
+    288,
+    429,
+    294,
+    435
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    316,
+    465,
+    322,
+    471
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    319,
+    129,
+    325,
+    135
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "bank",
+   "rect": [
+    306,
+    431,
+    312,
+    437
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    130,
+    269,
+    136,
+    275
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "guard post",
+   "rect": [
+    466,
+    309,
+    472,
+    315
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    306,
+    165,
+    312,
+    171
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    278,
+    452,
+    284,
+    458
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    308,
+    127,
+    316,
+    134
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "cartwright",
+   "rect": [
+    268,
+    150,
+    274,
+    156
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    466,
+    287,
+    472,
+    293
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "dyer",
+   "rect": [
+    464,
+    269,
+    470,
+    275
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    324,
+    167,
+    330,
+    173
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "smithy",
+   "rect": [
+    464,
+    328,
+    470,
+    334
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    338,
+    421,
+    344,
+    427
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    444,
+    250,
+    450,
+    256
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "bakery",
+   "rect": [
+    168,
+    324,
+    174,
+    330
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "tavern",
+   "rect": [
+    275,
+    185,
+    281,
+    191
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "apothecary",
+   "rect": [
+    330,
+    130,
+    336,
+    136
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    149,
+    249,
+    155,
+    255
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    150,
+    348,
+    156,
+    354
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    171,
+    253,
+    177,
+    259
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    419,
+    339,
+    425,
+    345
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    135,
+    348,
+    141,
+    354
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "tailor",
+   "rect": [
+    316,
+    184,
+    322,
+    190
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    443,
+    344,
+    449,
+    350
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    263,
+    463,
+    269,
+    469
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 1,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    408,
+    318,
+    415,
+    325
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    166,
+    270,
+    172,
+    276
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "mapmaker",
+   "rect": [
+    330,
+    146,
+    336,
+    152
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    135,
+    246,
+    141,
+    252
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 1,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "mason",
+   "rect": [
+    270,
+    427,
+    276,
+    433
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    446,
+    329,
+    452,
+    335
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    191,
+    261,
+    197,
+    267
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    184,
+    279,
+    190,
+    285
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    256,
+    421,
+    262,
+    427
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    184,
+    317,
+    190,
+    323
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    343,
+    441,
+    349,
+    447
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    428,
+    324,
+    434,
+    330
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "butcher",
+   "rect": [
+    149,
+    265,
+    155,
+    271
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    463,
+    260,
+    469,
+    266
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    348,
+    459,
+    354,
+    465
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "library",
+   "rect": [
+    338,
+    173,
+    344,
+    179
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    335,
+    189,
+    341,
+    195
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    459,
+    349,
+    465,
+    355
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    256,
+    172,
+    262,
+    178
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    270,
+    168,
+    276,
+    174
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    324,
+    426,
+    330,
+    432
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    333,
+    403,
+    339,
+    409
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    251,
+    441,
+    257,
+    447
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    149,
+    329,
+    155,
+    335
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "general store",
+   "rect": [
+    261,
+    403,
+    267,
+    409
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    131,
+    260,
+    137,
+    266
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "potter",
+   "rect": [
+    251,
+    153,
+    257,
+    159
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "glassblower",
+   "rect": [
+    261,
+    191,
+    267,
+    197
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "weaver",
+   "rect": [
+    138,
+    357,
+    144,
+    363
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "cobbler",
+   "rect": [
+    246,
+    459,
+    252,
+    465
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "carpenter",
+   "rect": [
+    403,
+    333,
+    409,
+    339
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "jeweller",
+   "rect": [
+    456,
+    237,
+    462,
+    243
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    131,
+    334,
+    137,
+    340
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    334,
+    463,
+    340,
+    469
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "spice merchant",
+   "rect": [
+    459,
+    246,
+    465,
+    252
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "candlemaker",
+   "rect": [
+    242,
+    176,
+    248,
+    182
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    364,
+    432,
+    370,
+    438
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    431,
+    219,
+    437,
+    225
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    420,
+    348,
+    426,
+    354
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "hip",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    178,
+    238,
+    184,
+    244
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "tannery",
+   "rect": [
+    239,
+    417,
+    245,
+    423
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    401,
+    343,
+    407,
+    349
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "bookbinder",
+   "rect": [
+    232,
+    156,
+    238,
+    162
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "cooper",
+   "rect": [
+    430,
+    368,
+    436,
+    374
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "herbalist",
+   "rect": [
+    415,
+    244,
+    421,
+    250
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "bank",
+   "rect": [
+    177,
+    355,
+    183,
+    361
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    366,
+    158,
+    372,
+    164
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    354,
+    181,
+    360,
+    187
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    165,
+    370,
+    171,
+    376
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    412,
+    230,
+    418,
+    236
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    437,
+    231,
+    443,
+    237
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "guard post",
+   "rect": [
+    440,
+    357,
+    446,
+    363
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "cartwright",
+   "rect": [
+    437,
+    241,
+    443,
+    247
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "west",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    219,
+    163,
+    225,
+    169
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "dyer",
+   "rect": [
+    346,
+    194,
+    352,
+    200
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    154,
+    357,
+    160,
+    363
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "smithy",
+   "rect": [
+    353,
+    418,
+    359,
+    424
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    251,
+    193,
+    257,
+    199
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    196,
+    350,
+    202,
+    356
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    354,
+    157,
+    360,
+    163
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    342,
+    400,
+    349,
+    407
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    193,
+    250,
+    199,
+    256
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    375,
+    163,
+    381,
+    169
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "bakery",
+   "rect": [
+    400,
+    248,
+    406,
+    254
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "east",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    246,
+    399,
+    252,
+    405
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 1,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    242,
+    197,
+    248,
+    203
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    375,
+    431,
+    381,
+    437
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    230,
+    182,
+    236,
+    188
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "tavern",
+   "rect": [
+    364,
+    412,
+    370,
+    418
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "apothecary",
+   "rect": [
+    226,
+    430,
+    232,
+    436
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "tailor",
+   "rect": [
+    364,
+    182,
+    370,
+    188
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "mapmaker",
+   "rect": [
+    242,
+    156,
+    248,
+    162
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "south",
+   "shop": true
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    230,
+    412,
+    236,
+    418
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    352,
+    397,
+    358,
+    403
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    182,
+    364,
+    188,
+    370
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    169,
+    381,
+    177,
+    388
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    395,
+    177,
+    401,
+    183
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    175,
+    202,
+    184,
+    210
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    403,
+    372,
+    409,
+    378
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    207,
+    171,
+    215,
+    179
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    384,
+    197,
+    390,
+    203
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    207,
+    366,
+    213,
+    372
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    185,
+    227,
+    192,
+    235
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    375,
+    402,
+    381,
+    408
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    396,
+    381,
+    402,
+    387
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    205,
+    419,
+    211,
+    425
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    396,
+    212,
+    402,
+    218
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    216,
+    193,
+    222,
+    199
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 1,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    422,
+    388,
+    428,
+    394
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    192,
+    374,
+    198,
+    380
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    393,
+    417,
+    399,
+    423
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    228,
+    208,
+    234,
+    214
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    385,
+    172,
+    391,
+    178
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 1,
+   "roof": "hip",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    357,
+    202,
+    363,
+    208
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    387,
+    228,
+    393,
+    234
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    412,
+    199,
+    418,
+    205
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    394,
+    239,
+    400,
+    245
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    232,
+    389,
+    238,
+    395
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 3,
+   "roof": "hip",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    202,
+    236,
+    208,
+    242
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    374,
+    190,
+    380,
+    196
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    179,
+    395,
+    188,
+    402
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    390,
+    360,
+    396,
+    366
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    214,
+    400,
+    220,
+    406
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    211,
+    224,
+    217,
+    230
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    361,
+    391,
+    367,
+    397
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    384,
+    370,
+    390,
+    376
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    406,
+    221,
+    412,
+    227
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    194,
+    213,
+    200,
+    219
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    428,
+    377,
+    434,
+    383
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    196,
+    184,
+    202,
+    190
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 1,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    170,
+    214,
+    176,
+    220
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 2,
+   "roof": "flat",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    382,
+    422,
+    388,
+    428
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    424,
+    210,
+    430,
+    216
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "gable",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    415,
+    357,
+    421,
+    363
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "east",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    368,
+    210,
+    374,
+    216
+   ],
+   "tier": "mid",
+   "style": "timber",
+   "floors": 2,
+   "roof": "hip",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    412,
+    397,
+    418,
+    403
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    402,
+    258,
+    408,
+    264
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "gable",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    217,
+    425,
+    223,
+    431
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 3,
+   "roof": "flat",
+   "front": "north",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    370,
+    383,
+    376,
+    389
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    195,
+    412,
+    201,
+    418
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    196,
+    383,
+    202,
+    389
+   ],
+   "tier": "mid",
+   "style": "adobe",
+   "floors": 3,
+   "roof": "flat",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    223,
+    383,
+    229,
+    389
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 2,
+   "roof": "hip",
+   "front": "west",
+   "shop": false
+  },
+  {
+   "kind": "mid",
+   "label": "house",
+   "rect": [
+    384,
+    397,
+    390,
+    403
+   ],
+   "tier": "mid",
+   "style": "townhouse",
+   "floors": 1,
+   "roof": "gable",
+   "front": "south",
+   "shop": false
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    492,
+    326,
+    496,
+    330
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    497,
+    317,
+    501,
+    321
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    489,
+    335,
+    494,
+    340
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    504,
+    315,
+    512,
+    319
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    489,
+    314,
+    494,
+    318
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    498,
+    331,
+    505,
+    337
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    505,
+    321,
+    510,
+    327
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    501,
+    346,
+    505,
+    351
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    480,
+    343,
+    488,
+    348
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    492,
+    343,
+    497,
+    348
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    473,
+    390,
+    480,
+    394
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    479,
+    382,
+    486,
+    388
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    484,
+    371,
+    494,
+    375
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    489,
+    377,
+    496,
+    382
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    491,
+    364,
+    498,
+    369
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    475,
+    366,
+    480,
+    371
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    467,
+    385,
+    471,
+    390
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    479,
+    396,
+    485,
+    400
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    470,
+    375,
+    477,
+    381
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    484,
+    363,
+    489,
+    369
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    450,
+    410,
+    457,
+    414
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    442,
+    423,
+    448,
+    429
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    441,
+    431,
+    448,
+    437
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    455,
+    416,
+    459,
+    420
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    459,
+    425,
+    466,
+    431
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    451,
+    425,
+    455,
+    431
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    451,
+    438,
+    456,
+    444
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    459,
+    409,
+    465,
+    414
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    465,
+    417,
+    471,
+    421
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    447,
+    416,
+    452,
+    421
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    396,
+    469,
+    402,
+    473
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    400,
+    477,
+    407,
+    481
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    420,
+    464,
+    424,
+    470
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    398,
+    461,
+    405,
+    465
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    409,
+    466,
+    414,
+    472
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    415,
+    458,
+    420,
+    462
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    389,
+    464,
+    394,
+    470
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    403,
+    455,
+    409,
+    459
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    413,
+    450,
+    420,
+    456
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    389,
+    475,
+    396,
+    480
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    352,
+    498,
+    358,
+    504
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    359,
+    478,
+    365,
+    482
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    340,
+    482,
+    346,
+    488
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    342,
+    492,
+    348,
+    498
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    364,
+    487,
+    370,
+    493
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    357,
+    487,
+    362,
+    493
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    343,
+    500,
+    347,
+    506
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    373,
+    490,
+    377,
+    495
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    350,
+    488,
+    354,
+    494
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    368,
+    477,
+    372,
+    482
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    218,
+    483,
+    222,
+    487
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    238,
+    491,
+    242,
+    496
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    241,
+    479,
+    246,
+    485
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    244,
+    492,
+    250,
+    498
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    249,
+    483,
+    257,
+    487
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    231,
+    480,
+    236,
+    486
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    226,
+    489,
+    233,
+    493
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    223,
+    474,
+    228,
+    478
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    243,
+    500,
+    249,
+    504
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    215,
+    490,
+    221,
+    494
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    183,
+    454,
+    189,
+    459
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    176,
+    455,
+    180,
+    461
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    184,
+    472,
+    188,
+    477
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    197,
+    463,
+    203,
+    469
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    194,
+    475,
+    201,
+    481
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    184,
+    464,
+    194,
+    468
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    177,
+    447,
+    181,
+    453
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    174,
+    464,
+    180,
+    468
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    166,
+    458,
+    171,
+    462
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    192,
+    456,
+    196,
+    460
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    156,
+    436,
+    162,
+    440
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    151,
+    444,
+    155,
+    450
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    150,
+    421,
+    154,
+    427
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    159,
+    427,
+    164,
+    433
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    138,
+    425,
+    143,
+    429
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    146,
+    431,
+    150,
+    435
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    167,
+    441,
+    172,
+    445
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    144,
+    437,
+    151,
+    442
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    160,
+    442,
+    165,
+    446
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    160,
+    450,
+    167,
+    455
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    116,
+    387,
+    120,
+    391
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    122,
+    373,
+    128,
+    379
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    109,
+    360,
+    116,
+    365
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    111,
+    373,
+    117,
+    377
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    127,
+    385,
+    131,
+    390
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    109,
+    379,
+    113,
+    384
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    102,
+    370,
+    109,
+    374
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    118,
+    393,
+    123,
+    397
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    110,
+    386,
+    114,
+    392
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    117,
+    367,
+    122,
+    371
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    100,
+    318,
+    106,
+    323
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    101,
+    327,
+    106,
+    333
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    95,
+    328,
+    99,
+    333
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    99,
+    299,
+    103,
+    305
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    92,
+    305,
+    96,
+    309
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    100,
+    311,
+    104,
+    315
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    107,
+    300,
+    111,
+    306
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    89,
+    313,
+    95,
+    318
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    108,
+    329,
+    114,
+    334
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    89,
+    322,
+    97,
+    326
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    88,
+    289,
+    94,
+    295
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    102,
+    274,
+    111,
+    279
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    99,
+    267,
+    106,
+    272
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    107,
+    258,
+    115,
+    264
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    89,
+    281,
+    97,
+    286
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    100,
+    282,
+    107,
+    286
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    96,
+    256,
+    103,
+    261
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    92,
+    275,
+    99,
+    279
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    106,
+    289,
+    110,
+    294
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    108,
+    266,
+    113,
+    271
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    124,
+    207,
+    129,
+    211
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    121,
+    200,
+    127,
+    204
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    113,
+    231,
+    119,
+    237
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    112,
+    217,
+    117,
+    223
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    105,
+    223,
+    110,
+    227
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    121,
+    213,
+    128,
+    217
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    110,
+    207,
+    117,
+    213
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    115,
+    199,
+    119,
+    205
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    122,
+    219,
+    127,
+    223
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    107,
+    229,
+    111,
+    233
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    141,
+    178,
+    148,
+    183
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    157,
+    153,
+    164,
+    159
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    156,
+    168,
+    161,
+    173
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    143,
+    158,
+    148,
+    163
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    152,
+    161,
+    159,
+    166
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    166,
+    159,
+    172,
+    163
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    156,
+    145,
+    162,
+    150
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    145,
+    165,
+    150,
+    170
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    136,
+    169,
+    142,
+    175
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    150,
+    174,
+    154,
+    178
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    174,
+    151,
+    180,
+    156
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    188,
+    120,
+    192,
+    126
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    181,
+    143,
+    187,
+    147
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    188,
+    130,
+    195,
+    135
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    169,
+    143,
+    174,
+    147
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    174,
+    131,
+    180,
+    137
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    198,
+    135,
+    202,
+    140
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    186,
+    137,
+    191,
+    141
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    166,
+    137,
+    170,
+    141
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    197,
+    127,
+    201,
+    132
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    255,
+    107,
+    260,
+    113
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    242,
+    105,
+    247,
+    111
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    229,
+    103,
+    234,
+    109
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    263,
+    109,
+    270,
+    113
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    252,
+    99,
+    257,
+    103
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    234,
+    115,
+    240,
+    119
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    241,
+    96,
+    246,
+    101
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    262,
+    99,
+    267,
+    103
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    243,
+    113,
+    247,
+    117
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    256,
+    92,
+    260,
+    96
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    288,
+    90,
+    294,
+    96
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    294,
+    102,
+    300,
+    107
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    284,
+    101,
+    289,
+    107
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    306,
+    100,
+    313,
+    106
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    272,
+    90,
+    280,
+    95
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    278,
+    100,
+    282,
+    105
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    296,
+    89,
+    302,
+    94
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    304,
+    90,
+    310,
+    95
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    282,
+    88,
+    286,
+    94
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    297,
+    96,
+    301,
+    100
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    364,
+    99,
+    369,
+    105
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    349,
+    103,
+    355,
+    109
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    377,
+    109,
+    384,
+    113
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    360,
+    111,
+    367,
+    115
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    348,
+    96,
+    354,
+    100
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    367,
+    118,
+    371,
+    124
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    370,
+    112,
+    375,
+    116
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    344,
+    113,
+    348,
+    118
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    373,
+    119,
+    379,
+    125
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    357,
+    104,
+    362,
+    108
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    419,
+    141,
+    427,
+    145
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    410,
+    138,
+    416,
+    142
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    399,
+    133,
+    405,
+    138
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    404,
+    125,
+    411,
+    131
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    415,
+    127,
+    421,
+    131
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    429,
+    139,
+    434,
+    143
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    413,
+    147,
+    417,
+    151
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    403,
+    117,
+    407,
+    121
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    421,
+    134,
+    426,
+    139
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    421,
+    147,
+    426,
+    151
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    446,
+    169,
+    456,
+    173
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    447,
+    154,
+    454,
+    160
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    439,
+    163,
+    445,
+    167
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    452,
+    176,
+    456,
+    181
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    459,
+    165,
+    463,
+    170
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    434,
+    152,
+    439,
+    157
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    442,
+    146,
+    446,
+    151
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    438,
+    170,
+    444,
+    175
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    429,
+    161,
+    436,
+    166
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    460,
+    172,
+    465,
+    178
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    469,
+    198,
+    474,
+    202
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    469,
+    215,
+    473,
+    221
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    479,
+    209,
+    487,
+    214
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    475,
+    219,
+    479,
+    224
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    481,
+    202,
+    486,
+    206
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    483,
+    221,
+    492,
+    227
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    460,
+    201,
+    467,
+    205
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    478,
+    194,
+    483,
+    198
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    467,
+    207,
+    476,
+    211
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    469,
+    191,
+    474,
+    196
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    483,
+    263,
+    490,
+    267
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    486,
+    277,
+    491,
+    281
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    500,
+    265,
+    507,
+    269
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    496,
+    253,
+    502,
+    258
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    486,
+    257,
+    492,
+    261
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    494,
+    275,
+    498,
+    280
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    507,
+    278,
+    511,
+    282
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    487,
+    246,
+    493,
+    250
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    487,
+    269,
+    495,
+    273
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    496,
+    244,
+    502,
+    249
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "east"
+  },
+  {
+   "kind": "church",
+   "label": "Slum chapel",
+   "rect": [
+    262,
+    487,
+    270,
+    499
+   ],
+   "tier": "slum",
+   "front": "north"
+  },
+  {
+   "kind": "market",
+   "label": "Junk market",
+   "rect": [
+    213,
+    110,
+    226,
+    119
+   ],
+   "tier": "slum",
+   "front": "south"
+  },
+  {
+   "kind": "hall",
+   "label": "Soup kitchen",
+   "rect": [
+    493,
+    287,
+    502,
+    294
+   ],
+   "tier": "slum",
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    379,
+    477,
+    386,
+    483
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    393,
+    114,
+    400,
+    117
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    441,
+    442,
+    448,
+    448
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    141,
+    420,
+    144,
+    423
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    108,
+    251,
+    111,
+    255
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    500,
+    275,
+    504,
+    278
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    468,
+    407,
+    471,
+    412
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    429,
+    146,
+    432,
+    149
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    448,
+    164,
+    453,
+    167
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    474,
+    405,
+    481,
+    409
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    312,
+    89,
+    315,
+    93
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    99,
+    359,
+    106,
+    362
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    141,
+    411,
+    144,
+    417
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    167,
+    150,
+    171,
+    154
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    339,
+    98,
+    345,
+    102
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    389,
+    482,
+    394,
+    488
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    350,
+    114,
+    356,
+    117
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    116,
+    399,
+    122,
+    403
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    212,
+    482,
+    215,
+    487
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    236,
+    103,
+    240,
+    106
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    216,
+    477,
+    219,
+    480
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    490,
+    309,
+    493,
+    312
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    485,
+    355,
+    490,
+    360
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    500,
+    340,
+    506,
+    343
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    382,
+    125,
+    387,
+    130
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    348,
+    483,
+    355,
+    486
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    144,
+    172,
+    148,
+    175
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    423,
+    449,
+    426,
+    452
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    341,
+    105,
+    344,
+    111
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    334,
+    99,
+    337,
+    103
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    441,
+    154,
+    445,
+    160
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    201,
+    120,
+    204,
+    124
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    439,
+    450,
+    444,
+    455
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    363,
+    495,
+    366,
+    498
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    430,
+    453,
+    436,
+    457
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    100,
+    250,
+    104,
+    253
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    491,
+    302,
+    497,
+    306
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    223,
+    102,
+    227,
+    108
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    204,
+    480,
+    209,
+    483
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    128,
+    393,
+    132,
+    396
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    460,
+    404,
+    466,
+    407
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    306,
+    108,
+    310,
+    112
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    126,
+    191,
+    131,
+    197
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    379,
+    491,
+    385,
+    494
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    394,
+    122,
+    401,
+    126
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    90,
+    269,
+    96,
+    273
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    253,
+    494,
+    259,
+    498
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    250,
+    112,
+    253,
+    115
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    335,
+    506,
+    340,
+    509
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    119,
+    192,
+    122,
+    196
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    489,
+    240,
+    493,
+    243
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    424,
+    454,
+    427,
+    458
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    106,
+    311,
+    112,
+    315
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    327,
+    103,
+    332,
+    106
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    386,
+    117,
+    391,
+    121
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    272,
+    107,
+    276,
+    113
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    213,
+    471,
+    218,
+    474
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    437,
+    141,
+    441,
+    144
+   ],
+   "tier": "slum",
+   "quarter": 305,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    233,
+    495,
+    236,
+    498
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    466,
+    184,
+    472,
+    188
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    472,
+    398,
+    477,
+    403
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    121,
+    187,
+    124,
+    190
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    447,
+    178,
+    450,
+    182
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    487,
+    230,
+    491,
+    233
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    97,
+    289,
+    104,
+    293
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    130,
+    423,
+    136,
+    426
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    130,
+    200,
+    134,
+    203
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    404,
+    470,
+    407,
+    474
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    132,
+    417,
+    138,
+    421
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    315,
+    99,
+    319,
+    102
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    358,
+    117,
+    364,
+    120
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    111,
+    245,
+    118,
+    248
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    462,
+    194,
+    467,
+    199
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    89,
+    298,
+    95,
+    301
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    251,
+    500,
+    258,
+    503
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    336,
+    93,
+    342,
+    96
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    207,
+    118,
+    211,
+    121
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    495,
+    260,
+    498,
+    266
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    106,
+    218,
+    110,
+    221
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    327,
+    97,
+    330,
+    100
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    372,
+    485,
+    378,
+    488
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    269,
+    98,
+    275,
+    103
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    332,
+    500,
+    339,
+    503
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    458,
+    181,
+    463,
+    185
+   ],
+   "tier": "slum",
+   "quarter": 318,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    121,
+    406,
+    128,
+    411
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    297,
+    109,
+    304,
+    112
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    481,
+    231,
+    484,
+    234
+   ],
+   "tier": "slum",
+   "quarter": 333,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    500,
+    300,
+    505,
+    305
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    108,
+    320,
+    113,
+    326
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    134,
+    395,
+    137,
+    401
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    479,
+    238,
+    486,
+    242
+   ],
+   "tier": "slum",
+   "quarter": 350,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    204,
+    473,
+    208,
+    477
+   ],
+   "tier": "slum",
+   "quarter": 109,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    135,
+    179,
+    139,
+    182
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    496,
+    310,
+    500,
+    315
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    182,
+    130,
+    185,
+    135
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    249,
+    105,
+    253,
+    109
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    356,
+    97,
+    360,
+    101
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    133,
+    188,
+    140,
+    191
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    150,
+    155,
+    155,
+    159
+   ],
+   "tier": "slum",
+   "quarter": 222,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    165,
+    436,
+    168,
+    439
+   ],
+   "tier": "slum",
+   "quarter": 137,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    324,
+    503,
+    329,
+    506
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    118,
+    381,
+    123,
+    384
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    381,
+    485,
+    386,
+    489
+   ],
+   "tier": "slum",
+   "quarter": 73,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    143,
+    185,
+    147,
+    188
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    479,
+    373,
+    482,
+    376
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    207,
+    111,
+    211,
+    115
+   ],
+   "tier": "slum",
+   "quarter": 234,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    466,
+    397,
+    469,
+    402
+   ],
+   "tier": "slum",
+   "quarter": 39,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    126,
+    399,
+    129,
+    403
+   ],
+   "tier": "slum",
+   "quarter": 157,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    262,
+    92,
+    265,
+    96
+   ],
+   "tier": "slum",
+   "quarter": 255,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "two-room shack",
+   "rect": [
+    92,
+    335,
+    99,
+    339
+   ],
+   "tier": "slum",
+   "quarter": 175,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    106,
+    235,
+    109,
+    238
+   ],
+   "tier": "slum",
+   "quarter": 205,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    100,
+    241,
+    104,
+    247
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    170,
+    452,
+    174,
+    456
+   ],
+   "tier": "slum",
+   "quarter": 125,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    426,
+    443,
+    430,
+    446
+   ],
+   "tier": "slum",
+   "quarter": 57,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    318,
+    91,
+    321,
+    96
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    467,
+    392,
+    470,
+    395
+   ],
+   "tier": "slum",
+   "quarter": 24,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    505,
+    308,
+    508,
+    313
+   ],
+   "tier": "slum",
+   "quarter": 9,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    91,
+    264,
+    94,
+    267
+   ],
+   "tier": "slum",
+   "quarter": 187,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    326,
+    109,
+    331,
+    113
+   ],
+   "tier": "slum",
+   "quarter": 289,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    316,
+    106,
+    320,
+    110
+   ],
+   "tier": "slum",
+   "quarter": 269,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    118,
+    348,
+    122,
+    352
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    184,
+    446,
+    188,
+    450
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    228,
+    124,
+    232,
+    128
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    257,
+    116,
+    261,
+    120
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    400,
+    141,
+    404,
+    145
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    116,
+    341,
+    120,
+    345
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    334,
+    115,
+    338,
+    119
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    123,
+    232,
+    127,
+    236
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    430,
+    431,
+    434,
+    435
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    333,
+    482,
+    337,
+    486
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    148,
+    409,
+    152,
+    413
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    481,
+    334,
+    485,
+    338
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    451,
+    191,
+    455,
+    195
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    477,
+    351,
+    481,
+    355
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    377,
+    468,
+    381,
+    472
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    210,
+    133,
+    214,
+    137
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    283,
+    112,
+    287,
+    116
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    471,
+    227,
+    475,
+    231
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    478,
+    248,
+    482,
+    252
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    475,
+    358,
+    479,
+    362
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    375,
+    128,
+    379,
+    132
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    485,
+    293,
+    489,
+    297
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    208,
+    462,
+    212,
+    466
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    217,
+    130,
+    221,
+    134
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    483,
+    322,
+    487,
+    326
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    151,
+    182,
+    155,
+    186
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    177,
+    440,
+    181,
+    444
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    166,
+    166,
+    170,
+    170
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    131,
+    215,
+    135,
+    219
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    192,
+    144,
+    196,
+    148
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    418,
+    441,
+    422,
+    445
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    120,
+    355,
+    124,
+    359
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    417,
+    154,
+    421,
+    158
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    485,
+    286,
+    489,
+    290
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    134,
+    208,
+    138,
+    212
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    140,
+    397,
+    144,
+    401
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    144,
+    192,
+    148,
+    196
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    457,
+    397,
+    461,
+    401
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    235,
+    122,
+    239,
+    126
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    387,
+    133,
+    391,
+    137
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    117,
+    251,
+    121,
+    255
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    112,
+    282,
+    116,
+    286
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    370,
+    470,
+    374,
+    474
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    139,
+    199,
+    143,
+    203
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    183,
+    151,
+    187,
+    155
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    199,
+    456,
+    203,
+    460
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    231,
+    472,
+    235,
+    476
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    157,
+    420,
+    161,
+    424
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "lean-to on the cliff",
+   "rect": [
+    290,
+    111,
+    294,
+    115
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    109,
+    338,
+    113,
+    342
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    117,
+    239,
+    122,
+    243
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    137,
+    193,
+    141,
+    197
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    211,
+    127,
+    215,
+    131
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    219,
+    122,
+    225,
+    127
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    425,
+    154,
+    431,
+    158
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    433,
+    441,
+    439,
+    446
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    333,
+    491,
+    337,
+    496
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    131,
+    405,
+    136,
+    409
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack with yard",
+   "rect": [
+    105,
+    348,
+    111,
+    353
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    495,
+    356,
+    500,
+    360
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    97,
+    351,
+    102,
+    356
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    94,
+    341,
+    99,
+    345
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    100,
+    233,
+    104,
+    238
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "west"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    128,
+    181,
+    132,
+    186
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "slum",
+   "label": "shack",
+   "rect": [
+    197,
+    114,
+    202,
+    118
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "south"
+  },
+  {
+   "kind": "slum",
+   "label": "patchwork shack",
+   "rect": [
+    495,
+    233,
+    500,
+    238
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "east"
+  },
+  {
+   "kind": "slum",
+   "label": "stilt shack",
+   "rect": [
+    504,
+    292,
+    508,
+    296
+   ],
+   "tier": "slum",
+   "quarter": null,
+   "front": "north"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    521,
+    251,
+    523,
+    255
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    122,
+    166,
+    124,
+    170
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    72,
+    299,
+    74,
+    303
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    321,
+    520,
+    323,
+    524
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    283,
+    496,
+    285,
+    500
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    447,
+    132,
+    449,
+    136
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    436,
+    114,
+    438,
+    118
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    112,
+    179,
+    114,
+    183
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    98,
+    200,
+    100,
+    204
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    77,
+    349,
+    79,
+    353
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    245,
+    83,
+    247,
+    87
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    373,
+    510,
+    375,
+    514
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    526,
+    293,
+    528,
+    297
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    505,
+    205,
+    507,
+    209
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    91,
+    211,
+    93,
+    215
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "tent",
+   "label": "tent + campfire",
+   "rect": [
+    94,
+    384,
+    96,
+    388
+   ],
+   "tier": "slum"
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    512,
+    356,
+    514,
+    358
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    409,
+    490,
+    411,
+    492
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    242,
+    512,
+    244,
+    514
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    108,
+    409,
+    110,
+    411
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    86,
+    242,
+    88,
+    244
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    188,
+    108,
+    190,
+    110
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    356,
+    86,
+    358,
+    88
+   ]
+  },
+  {
+   "kind": "well",
+   "label": "slum well",
+   "rect": [
+    490,
+    188,
+    492,
+    190
+   ]
+  }
+ ],
+ "counts": {
+  "villas": 30,
+  "mid": 191,
+  "shops": 58,
+  "slums": 397,
+  "tents": 16,
+  "wells": 8,
+  "specials": [
+   "Fountain garden",
+   "Fountain garden",
+   "Fountain garden",
+   "Cathedral of the Sun",
+   "Market square (12 stalls + well)",
+   "Farms (wheat/carrots/potatoes)",
+   "Orchard + beehives",
+   "Barracks + training yard",
+   "Inn + stables",
+   "Guild hall",
+   "Bathhouse",
+   "Slum chapel",
+   "Junk market",
+   "Soup kitchen"
+  ]
+ }
+}

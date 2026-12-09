@@ -631,15 +631,15 @@ def city_fabric():
         x, z = round(38 * math.cos(math.radians(a + 15))), round(38 * math.sin(math.radians(a + 15)))
         lamp_post(x, z, h=4)
 
-JAR = "/tmp/claude-0/s/735413396688/scratchpad/mc/inner/META-INF/versions/26.4/server-26.4.jar"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import get_vanilla; JAR = get_vanilla.jar_path()  # MC 1.21.11 (the server version)
 def vanilla_piece(path):
     """blocks of a vanilla structure template from the server jar: [(x, y, z), blockstate]; jigsaws -> their final state"""
     import zipfile, io, gzip, nbtlib
     f = nbtlib.File.parse(io.BytesIO(gzip.decompress(zipfile.ZipFile(JAR).read(path))))
     pal = []
     for p in f["palette"]:
-        n = str(p["id"]).replace("minecraft:", "")
-        pr = p.get("properties")
+        n = str(p["id"] if "id" in p else p["Name"]).replace("minecraft:", "")
+        pr = p.get("properties", p.get("Properties"))
         if pr:
             n += "[" + ",".join(f"{k}={pr[k]}" for k in sorted(pr)) + "]"
         pal.append(n)
