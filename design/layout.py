@@ -594,10 +594,47 @@ def _city():
         try:
             import pipeline
             c, i, r = pipeline.build_all()
+            flatten_wild(c, i)
             _CITY.append(c.w)
         except Exception as e:
             print("city build failed:", e); _CITY.append(None)
     return _CITY[0]
+
+NONTERR = {}
+def flatten_wild(c, info):
+    """world version of the city: remove the rock towers (wild ridges) past the slums so the city blends into
+    the flat ring; keep one low knoll over the smugglers' cave"""
+    w = c.w; N = c.N; C = c.C
+    X, Z = np.meshgrid(np.arange(N), np.arange(N), indexing="ij")
+    R = np.hypot(X - C, Z - C)
+    cx, _, cz = info["cave"]["centre"]
+    d = np.hypot(X - cx, Z - cz)
+    keep_h = np.clip(np.floor(10 - 0.55 * d), 0, None).astype(int)      # dome: 10 high at the cave, gone by d~18
+    col = (R > c.RS + 8) & (c.H >= 8)
+    ly = lambda y: y - w.ymin
+    air = w.id("air"); top = w.id("red_sand")
+    terrain = {w.id(n) for n in c.BANDS + ["red_sand", "grass_block[snowy=false]", "coarse_dirt", "red_sandstone"]}
+    tmask = np.zeros(len(w.pal) + 64, bool); tmask[list(terrain)] = True
+    removed = 0
+    for y in range(1, w.ymax):
+        lay = w.v[:, ly(y), :]
+        kill = col & (y > keep_h) & (lay != air)
+        removed += int(kill.sum())
+        other = kill & ~tmask[lay]
+        if other.any():
+            for v in np.unique(lay[other]):
+                NONTERR[w.pal[v]] = NONTERR.get(w.pal[v], 0) + int((lay[other] == v).sum())
+        lay[kill] = air
+    # bare ridge columns get a red-sand top; dome columns keep their banded rock
+    g = col & (keep_h == 0)
+    w.v[:, ly(0), :][g & tmask[w.v[:, ly(0), :]]] = top
+    # dangling bits on the knoll edge (hanging roots with nothing above)
+    hr = w.id("hanging_roots[waterlogged=false]")
+    for y in range(1, 12):
+        m = (w.v[:, ly(y), :] == hr) & (w.v[:, ly(y + 1), :] == air)
+        w.v[:, ly(y), :][m] = air
+    print("  non-terrain removed:", sorted(NONTERR.items(), key=lambda kv: -kv[1])[:15])
+    print(f"flatten_wild: removed {removed} blocks of wild ridge, knoll kept at cave ({cx},{cz})")
 
 def stamp_city(w, t, X0, Z0, step, vscale, y0):
     """paste the real city into a voxel world whose voxel (0,0) is world (X0, Z0); 3D down-sampling if step > 1"""
