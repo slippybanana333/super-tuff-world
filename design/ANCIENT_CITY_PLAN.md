@@ -72,3 +72,16 @@ Nothing is built. After approval: 3D model / renders only, no world build.
   to bright copper at the ridge, with lightning-rod finials and copper lanterns.
 - **Portal:** the vanilla ancient-city centrepiece (ancient_city/city_center/city_center_1), copied block for block from
   the game jar. Its one sculk sensor is replaced by chiseled deepslate. A moat ring with 4 bridges surrounds it.
+
+## Revision: real vanilla layout (user: "take an ancient city and edit it, don't create a whole city")
+- `design/ancient_jigsaw.py` rebuilds the city with the game's own jigsaw rules and templates (read from the server jar).
+- `design/ancient_city_model.py` (seed 3, 88 pieces, same layout as the game) applies the edits:
+  - the 16 ruined wall pieces are swapped for their intact twins (same size and joints);
+  - no degradation, so the city is intact;
+  - sensors and shriekers are removed, catalysts become chiseled deepslate, and ~1 in 12 sculk blocks is kept;
+  - floating leftovers are removed;
+  - furniture added in covered rooms: beds, chests, tables and crafting stations, plus carpets;
+  - copper lanterns hang under roofs and copper lamp posts stand in the streets;
+  - the Descent Tower stands in the oculus at (-68, 30), with a bridge to the south rim;
+  - the Warden Vault sits outside the city.
+- Renders: `out/acv_*.png`; `acv_raw.png` is the unedited vanilla layout for comparison.
