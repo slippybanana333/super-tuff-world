@@ -68,6 +68,95 @@ def city(W):
     x0, z0 = t["x"] - t["size"] // 2, t["z"] - t["size"] // 2
     stamp_world(W, c.w, x0, z0, dy=t["ground_y"], label="Canyon Cliff City")
 
+PLAIN = {"red_sand", "red_sandstone", "sandstone", "smooth_red_sandstone", "cut_red_sandstone", "air", "dead_bush", "cactus",
+         "short_dry_grass", "tall_dry_grass", "terracotta", "orange_terracotta", "stone", "dirt"}
+SURF_SOIL = {"grass_block", "dirt", "coarse_dirt", "podzol", "sand", "terracotta", "orange_terracotta", "red_terracotta",
+             "yellow_terracotta", "white_terracotta", "brown_terracotta", "light_gray_terracotta", "red_sand", "gravel"}
+
+def _vn(X, Z, sc, seed):
+    """Smooth value noise on numpy grids (blobby patches)."""
+    fx, fz = X / sc, Z / sc; ix, iz = np.floor(fx), np.floor(fz); tx, tz = fx - ix, fz - iz
+    tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
+    def v(a, b):
+        n = (a.astype(np.int64) * 374761393 + b.astype(np.int64) * 668265263 + seed * 1274126177) & 0xffffffff
+        n = ((n ^ (n >> 13)) * 1274126177) & 0xffffffff
+        return ((n ^ (n >> 16)) & 0xffff) / 65536.0
+    return (v(ix, iz) * (1 - tx) + v(ix + 1, iz) * tx) * (1 - tz) + (v(ix, iz + 1) * (1 - tx) + v(ix + 1, iz + 1) * tx) * tz
+
+def fade_city_sand(W, backup):
+    """User: the city's red sand should fade into the mesa, not stop at a hard square. Inside the city box, past the
+    built-up area, plain sand columns are swapped back to the original WorldPainter terrain in growing blobs; outside
+    the box, red sand spills onto the terrain in shrinking blobs. Roads, the smugglers' knoll and anything built stay."""
+    t = L.SPEC["towns"][0]; cx, cz, half = t["x"], t["z"], t["size"] // 2
+    B = A.AnvilWorld(backup)
+    R_IN, OUT = 262, 112                         # built-up radius; how far the sand spills past the box
+    knoll = (cx - half + 406, cz - half + 574)
+    y0, y1 = 56, 96
+    nsw = nsand = 0
+    for ccx in range((cx - half - OUT) >> 4, ((cx + half + OUT) >> 4) + 1):
+        for ccz in range((cz - half - OUT) >> 4, ((cz + half + OUT) >> 4) + 1):
+            X, Z = np.meshgrid(np.arange(16) + ccx * 16, np.arange(16) + ccz * 16, indexing="xy")      # [z, x]
+            r = np.hypot(X - cx, Z - cz)
+            inside = (np.abs(X - cx) < half) & (np.abs(Z - cz) < half)
+            e_in = half - np.maximum(np.abs(X - cx), np.abs(Z - cz))                 # >0 inside the box
+            if (r < R_IN).all():
+                continue
+            n = 0.65 * _vn(X, Z, 14.0, 7) + 0.35 * _vn(X, Z, 4.0, 8)
+            # chance that a column is city sand: ~0 at 110 past the box edge, 1 at 40 inside it
+            u = np.clip((e_in + 110) / 150.0, 0, 1); u = u * u * (3 - 2 * u)
+            p = np.where(r < R_IN, 1.5, 0.05 + 0.95 * u)
+            sand = n < p
+            sand |= np.hypot(X - knoll[0], Z - knoll[1]) < 45
+            c = W.chunk(ccx, ccz, create=False); b = B.chunk(ccx, ccz, create=False)
+            if c is None or b is None:
+                continue
+            secs = {int(s_["Y"]): s_ for s_ in c["sections"]}; bsecs = {int(s_["Y"]): s_ for s_ in b["sections"]}
+            ys = range(y0 >> 4, (y1 >> 4) + 1)
+            col = {}; bcol = {}
+            for sy in ys:
+                if sy in secs: col[sy] = list(A.section_blocks(secs[sy]))
+                if sy in bsecs: bcol[sy] = list(A.section_blocks(bsecs[sy]))
+            def get(cc, x, y, z):
+                sy = y >> 4
+                if sy not in cc: return "minecraft:air"
+                pal, idx = cc[sy]; return pal[idx[((y & 15) * 16 + z) * 16 + x]]
+            def put(cc, x, y, z, st):
+                sy = y >> 4
+                if sy not in cc: return
+                pal, idx = cc[sy]
+                if st not in pal: pal.append(st)
+                idx[((y & 15) * 16 + z) * 16 + x] = pal.index(st)
+            bn = lambda st: st.split("[")[0].replace("minecraft:", "")
+            changed = False
+            for lz in range(16):
+                for lx in range(16):
+                    if inside[lz, lx] and not sand[lz, lx] and r[lz, lx] >= R_IN:
+                        colw = [bn(get(col, lx, y, lz)) for y in range(68, y1 + 1)]   # surface layer and above
+                        if all(k in PLAIN for k in colw):                      # plain city sand: give back the mesa
+                            for y in range(y0, y1 + 1):
+                                put(col, lx, y, lz, get(bcol, lx, y, lz))
+                            nsw += 1; changed = True
+                    elif not inside[lz, lx] and sand[lz, lx]:
+                        for y in range(y1, y0 - 1, -1):                       # top solid of the WP terrain
+                            k = bn(get(col, lx, y, lz))
+                            if k in ("air", "short_grass", "tall_grass", "fern", "large_fern", "dandelion", "poppy",
+                                     "dead_bush", "short_dry_grass", "tall_dry_grass", "bush", "snow"): continue
+                            if k in SURF_SOIL:
+                                put(col, lx, y, lz, "minecraft:red_sand"); put(col, lx, y - 1, lz, "minecraft:red_sand")
+                                for ya in range(y + 1, min(y + 3, y1 + 1)):        # plants can't sit on sand
+                                    if bn(get(col, lx, ya, lz)) in ("short_grass", "tall_grass", "fern", "large_fern",
+                                                                     "dandelion", "poppy", "bush", "snow"):
+                                        put(col, lx, ya, lz, "minecraft:air")
+                                nsand += 1; changed = True
+                            break
+            if changed:
+                for sy, (pal, idx) in col.items():
+                    A.set_section_blocks(secs[sy], pal, np.asarray(idx))
+                    for k_ in ("SkyLight", "BlockLight"):
+                        if k_ in secs[sy]: del secs[sy][k_]
+                W.region(ccx >> 5, ccz >> 5).put(ccx & 31, ccz & 31, c)
+    print(f"sand fade: {nsw} city columns returned to mesa, {nsand} mesa columns sanded", flush=True)
+
 def hollowmere(W):
     import ancient_model as AM, ancient_city_model as AC
     AC.build()
@@ -99,6 +188,8 @@ if __name__ == "__main__":
     L.build()
     W = A.AnvilWorld(world)
     if "city" in want: city(W)
+    bk = os.path.join(os.path.dirname(os.path.abspath(world)), "world_unstamped_backup")
+    if "city" in want and os.path.isdir(bk): fade_city_sand(W, bk)
     if "hollowmere" in want: hollowmere(W)
     t0 = time.time(); W.save(); print(f"saved {time.time() - t0:.0f}s")
     bad = verify(world)
