@@ -86,6 +86,12 @@ def hollowmere(W):
     mask |= air[v] & shaft                                         # the open shaft all the way up (clears water)
     mask &= (Y > w.ymin)                                           # never touch the bedrock floor layer
     print("hollowmere mask cells", int(mask.sum()), flush=True)
+    # WorldPainter leaves small sealed water pockets in the rock; the cavern and shaft would open them. Seal them as stone
+    # first (before the stamp, so Hollowmere's own water - the lift columns - is untouched).
+    rr = AM.C + 40; mx, mz = m["x"], m["z"]
+    n = W.replace_blocks((mx - rr) >> 4, (mz - rr) >> 4, (mx + rr) >> 4, (mz + rr) >> 4, -64, 120, {"water", "lava"}, "minecraft:stone",
+                         keep=lambda X, Z: np.hypot(X - mx, Z - mz) <= rr)
+    print(f"sealed {n} water/lava pocket blocks around the sinkhole", flush=True)
     stamp_world(W, w, m["x"] - AM.C, m["z"] - AM.C, mask=mask, biome="minecraft:deep_dark", biome_ybox=(-64, 0), label="Hollowmere")
 
 if __name__ == "__main__":

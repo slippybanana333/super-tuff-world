@@ -231,6 +231,37 @@ class AnvilWorld:
                 c["block_entities"] = tag.List[tag.Compound](keep)
                 self.region(cx >> 5, cz >> 5).put(cx & 31, cz & 31, c)
 
+    def replace_blocks(self, cx0, cz0, cx1, cz1, y0, y1, names, to, keep=None):
+        """Replace blocks whose base name is in `names` by `to` in chunks cx0..cx1 x cz0..cz1, world y0..y1.
+        keep(x, z) -> bool (vectorised over numpy arrays) limits the columns touched. Returns the count replaced."""
+        n = 0
+        for cx in range(cx0, cx1 + 1):
+            for cz in range(cz0, cz1 + 1):
+                c = self.chunk(cx, cz, create=False)
+                if c is None: continue
+                X, Z = np.meshgrid(np.arange(16) + cx * 16, np.arange(16) + cz * 16, indexing="xy")   # [z, x]
+                col = np.ones((16, 16), bool) if keep is None else keep(X, Z)
+                if not col.any(): continue
+                hit = False
+                for sec in c["sections"]:
+                    sy = int(sec["Y"]) * 16
+                    if sy + 15 < y0 or sy > y1: continue
+                    spal, idx = section_blocks(sec)
+                    bad = [i for i, p in enumerate(spal) if p.split("[")[0].replace("minecraft:", "") in names]
+                    if not bad: continue
+                    g = idx.reshape(16, 16, 16)                                  # [y, z, x]
+                    ys = (np.arange(16) + sy >= y0) & (np.arange(16) + sy <= y1)
+                    m = np.isin(g, bad) & col[None] & ys[:, None, None]
+                    k = int(m.sum())
+                    if not k: continue
+                    if to not in spal: spal.append(to)
+                    g[m] = spal.index(to); n += k; hit = True
+                    set_section_blocks(sec, spal, g.reshape(-1))
+                    if "SkyLight" in sec: del sec["SkyLight"]
+                    if "BlockLight" in sec: del sec["BlockLight"]
+                if hit: self.region(cx >> 5, cz >> 5).put(cx & 31, cz & 31, c)
+        return n
+
     def add_entity(self, nbt_compound, x, z):
         """nbt_compound: full entity NBT (with id, Pos, ...) as nbtlib Compound"""
         self.ents.setdefault((int(math.floor(x)) >> 4, int(math.floor(z)) >> 4), []).append(nbt_compound)

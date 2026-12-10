@@ -41,7 +41,7 @@ def config(height, biome, zone, out, w=20000, h=20000, shift=(-10000, -10000), n
     return dict(height=height, biome_raw=biome, zone_raw=zone, w=w, h=h, out=out, name=name, shift=list(shift), water=62,
                 platform="org.pepsoft.anvil.1.21.11",
                 biomes=[dict(wp_id=v[0], terrain=v[1], frost=v[2], tree=list(v[3]) if v[3] else None) for v in WP.values()],
-                caves={"Caves": 4, "Caverns": 2, "Chasms": 1}, resources=8)
+                caves={"Caves": 10, "Caverns": 6, "Chasms": 3}, resources=8)
 
 if __name__ == "__main__":
     a = sys.argv[1:]

@@ -9,7 +9,7 @@ import org.pepsoft.worldpainter.layers.*;
 /** Per-pixel painting for Super Tuff World (WorldPainter's MappingOp keeps only one level mapping per op).
  *  biome/zone: raw uint8 files, row-major [z][x], size w*h, pixel (0,0) = world (shiftX, shiftZ).
  *  Per biome index i: biomeId[i], terrain[i], frost[i], treeLayer[i] (null = none) at treeLevel[i].
- *  Zone 0: caveLayers at caveLevels + trees; zone 1 (protected): no caves, no trees. Resources everywhere. */
+ *  Zone 0: caveLayers at caveLevels + trees; zone 1 (protected): no caves, no trees, no water. Resources (ores + water/lava pockets) outside protected zones. */
 public class Paint {
     public static String paint(World2 world, String biomeRaw, String zoneRaw, int w, int h, int shiftX, int shiftZ,
                                int[] biomeId, Terrain[] terrain, boolean[] frost, Layer[] treeLayer, int[] treeLevel,
@@ -38,8 +38,10 @@ public class Paint {
                 if (z == 0) {
                     if (treeLayer[b] != null) t.setLayerValue(treeLayer[b], lx, lz, treeLevel[b]);
                     for (int c = 0; c < caveLayers.length; c++) t.setLayerValue(caveLayers[c], lx, lz, caveLevels[c]);
+                } else {
+                    t.setWaterLevel(lx, lz, dim.getMinHeight());   // protected zones (spawn, city, maze sinkhole): no WP water
                 }
-                if (resources != null) t.setLayerValue(resources, lx, lz, resLevel);
+                if (resources != null && z == 0) t.setLayerValue(resources, lx, lz, resLevel);   // no water/lava pockets in protected zones
                 n++;
             }
         }

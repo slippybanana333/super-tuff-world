@@ -45,7 +45,7 @@ for (var rz = rz0; rz <= rz1; rz += rows, band++) {
   var tiles = new HashSet();
   var it = dim.getTiles().iterator();
   while (it.hasNext()) { var t = it.next(); var r = Math.floor(t.getY() / 4); if (r >= rz && r < rz + rows) tiles.add(new Point(t.getX(), t.getY())); }
-  world.setExportSettings(new WES(java.util.Collections.singleton(0), tiles, java.util.EnumSet.allOf(Step.class)));
+  world.setExportSettings(new WES(java.util.Collections.singleton(0), tiles, java.util.EnumSet.noneOf(Step.class)));
   wp.exportWorld(world).toDirectory(dir).go();
   Files.write(Paths.get(dir + "/DONE"), new java.lang.String("ok").getBytes());
   log(name + " exported (" + tiles.size() + " tiles, region rows " + rz + ".." + (rz + rows - 1) + ")");
