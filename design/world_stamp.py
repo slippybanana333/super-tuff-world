@@ -23,9 +23,33 @@ def ent_nbt(i, x, y, z, d, dx, dy, dz):
         c[k] = A.to_nbt(v)
     return tag.Compound(c)
 
+CHECKS = []      # (label, mc.World, dx, dy, dz, mask) for the read-back check after saving
+
+def norm(b):
+    b = (b or "air").replace("minecraft:", "")
+    n = b.split("[")[0]; return A.RENAMES.get(n, n) + b[len(n):]
+
+def verify(folder, n=4000, seed=1):
+    """reopen the saved regions and compare random stamped cells with the models"""
+    rng = np.random.default_rng(seed); R = A.AnvilWorld(folder); bad = 0
+    for label, w, dx, dy, dz, mask in CHECKS:
+        idx = np.argwhere(mask) if mask is not None else None
+        miss = 0
+        for _ in range(n):
+            if idx is not None:
+                x, yi, z = idx[rng.integers(len(idx))]
+            else:
+                x, yi, z = rng.integers(w.W), rng.integers(w.H), rng.integers(w.L)
+            want = norm(w.pal[w.v[x, yi, z]]); got = norm(R.get_block(int(x) + dx, int(yi) + w.ymin + dy, int(z) + dz))
+            if want != got:
+                miss += 1
+                if miss <= 5: print(f"  {label} mismatch at {(int(x) + dx, int(yi) + w.ymin + dy, int(z) + dz)}: want {want} got {got}")
+        print(f"verify {label}: {n - miss}/{n} cells match", flush=True); bad += miss
+    return bad
+
 def stamp_world(W, w, dx, dz, dy=0, mask=None, biome=None, biome_ybox=None, label=""):
     """mc.World w -> world, block (x, y, z) of w goes to (x + dx, y + dy, z + dz)"""
-    t0 = time.time()
+    t0 = time.time(); CHECKS.append((label, w, dx, dy, dz, mask))
     bes = {(x + dx, y + dy, z + dz): v for (x, y, z), v in w.be.items()}
     if mask is not None:
         bes = {k: v for k, v in bes.items() if mask[k[0] - dx, k[1] - dy - w.ymin, k[2] - dz]}
@@ -71,3 +95,5 @@ if __name__ == "__main__":
     if "city" in want: city(W)
     if "hollowmere" in want: hollowmere(W)
     t0 = time.time(); W.save(); print(f"saved {time.time() - t0:.0f}s")
+    bad = verify(world)
+    print("STAMP CHECK", "OK" if bad == 0 else f"FAILED ({bad} mismatches)")
