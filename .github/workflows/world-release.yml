@@ -49,4 +49,4 @@ jobs:
           gh release delete world-v1 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
           gh release create world-v1 out/*.zip out/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
             --title "Super Tuff World v1 (Minecraft 1.21.11)" \
-            --notes "Unzip every part into the server's main folder; they all fill the same 'Super Tuff World' folder. Then set level-name=Super Tuff World in server.properties."
+            --notes "Unzip every part into the server's main folder; they all fill the same 'world' folder (the server's default world name, so no server.properties change is needed). Minecraft 1.21.11."

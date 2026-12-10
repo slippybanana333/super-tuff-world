@@ -1,9 +1,9 @@
 """Repack the extracted world folder into as few zips as possible, each under GitHub's 2 GiB asset limit."""
 import os, sys, zipfile
-src, out_prefix = sys.argv[1], sys.argv[2]   # src = dir that contains "Super Tuff World"
+src, out_prefix = sys.argv[1], sys.argv[2]   # src = dir that contains the "world" folder
 LIMIT = int(1.90e9)                          # compressed bytes per zip (GitHub limit is 2 GiB = 2.147e9)
 files = []
-for root, _, names in os.walk(os.path.join(src, "Super Tuff World")):
+for root, _, names in os.walk(src):
     for n in names:
         p = os.path.join(root, n)
         files.append((os.path.relpath(p, src), p))
@@ -25,3 +25,5 @@ for m in made:
     sz = os.path.getsize(m)
     print(m, sz)
     assert sz < 2_100_000_000, m
+assert sum(os.path.getsize(m) for m in made) > 3_000_000_000, "release zips too small: world folder not found"
+assert all(a.startswith("world/") for a, _ in files), "unexpected paths"
