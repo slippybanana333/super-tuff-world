@@ -20,6 +20,6 @@ gcc -O2 -o "$REPO/tools/slopelimit" "$REPO/tools/slopelimit.c"
 WPLIB=/opt/wp-dl/worldpainter/lib
 javac -nowarn --release 17 -cp "$(ls $WPLIB/*.jar | tr '\n' ':')" -d "$REPO/tools/wphelper/classes" "$REPO/tools/wphelper/stw/Paint.java"
 VMO=/opt/wp-dl/worldpainter/wpscript.vmoptions
-grep -q -- "-Xmx" "$VMO" || echo "-Xmx13g" >> "$VMO"
+grep -q -- "-Xmx" "$VMO" || echo "-Xmx10g" >> "$VMO"
 grep -q wphelper "$VMO" || echo "-classpath/a $REPO/tools/wphelper/classes" >> "$VMO"
 echo "helpers built"

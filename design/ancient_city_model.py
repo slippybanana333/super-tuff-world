@@ -372,6 +372,120 @@ def vault_path(ps):
                 if is_air(G(px + dx, -50, pz + dz)):
                     S(px + dx, -51, pz + dz, "polished_deepslate"); S(px + dx, -50, pz + dz, "light_gray_carpet")
 
+
+# ------------------------------------------------------------------ whole houses (user: "undone walls and no roofs")
+HOUSE_KINDS = ("structures/barracks", "structures/chamber_1", "structures/chamber_2", "structures/chamber_3", "structures/ice_box_1")
+ROOF_GRAD = ("waxed_cut_copper", "waxed_exposed_cut_copper", "waxed_weathered_cut_copper", "waxed_oxidized_cut_copper")
+STATS_H = collections.Counter()
+
+def _set_if_air(x, y, z, b):
+    if is_air(G(x, y, z)):
+        S(x, y, z, b); return True
+    return False
+
+def house_up(p):
+    """close the walls of a vanilla ancient-city building along its piece box, put a deepslate ceiling over it and a
+    hipped copper roof (weathering gradient, hip lines, ridge cap, corbels, lightning-rod finial) on top.
+    Only air is ever written, so the vanilla building inside stays as it is; real openings stay as doors."""
+    x0, y0, z0, x1, y1, z1 = p["box"]
+    f = y0                                                     # the piece's floor layer
+    top = f
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            for y in range(y1, f, -1):
+                if not is_air(G(x, y, z)):
+                    top = max(top, y); break
+    eave = max(top + 1, f + 5)
+    ring = [(x, z0, 0, -1) for x in range(x0, x1 + 1)] + [(x, z1, 0, 1) for x in range(x0, x1 + 1)]
+    ring += [(x0, z, -1, 0) for z in range(z0 + 1, z1)] + [(x1, z, 1, 0) for z in range(z0 + 1, z1)]
+    corner = lambda x, z: x in (x0, x1) and z in (z0, z1)
+    # doors: wall cells with a floor and 2 free cells, open to a standable cell outside -> runs per side
+    def is_door(x, z, dx, dz):
+        if corner(x, z):
+            return False
+        for fy in (f, f + 1, f - 1):
+            if standable(x, fy, z) and any(standable(x + dx, fy + d, z + dz) or standable(x + 2 * dx, fy + d, z + 2 * dz)
+                                           for d in (-1, 0, 1)) and any(standable(x - dx, fy + d, z - dz) for d in (-1, 0, 1)):
+                return fy
+        return None
+    doors = {}
+    for side in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        cells = [(x, z) for (x, z, dx, dz) in ring if (dx, dz) == side]
+        run = []
+        for c in cells + [None]:
+            fy = is_door(c[0], c[1], *side) if c is not None else None
+            if fy is not None:
+                run.append((c[0], c[1], fy)); continue
+            if run:
+                keep = run if len(run) <= 3 else run[len(run) // 2 - 1:len(run) // 2 + 1]
+                for (a, b, fy_) in keep:
+                    doors[(a, b)] = fy_
+                run = []
+    for (x, z, dx, dz) in ring:
+        along = x - x0 + z - z0
+        for y in range(f + 1, eave):
+            if (x, z) in doors and y <= doors[(x, z)] + 2:
+                continue
+            if corner(x, z):
+                b = "polished_deepslate"
+            elif y == eave - 1:
+                b = "deepslate_tiles"
+            elif y in (f + 2, f + 3) and along % 4 == 2 and (x, z) not in doors and eave - f >= 5:
+                b = "tinted_glass"
+            else:
+                b = "deepslate_bricks"
+            STATS_H["wall"] += _set_if_air(x, y, z, b)
+    for x in range(x0, x1 + 1):                                # ceiling (lanterns hang from it)
+        for z in range(z0, z1 + 1):
+            STATS_H["ceiling"] += _set_if_air(x, eave, z, "deepslate_tiles")
+    # hipped roof: ring k at y = eave + k over the box grown by 1 (overhang)
+    ax0, ax1, az0, az1 = x0 - 1, x1 + 1, z0 - 1, z1 + 1
+    K = (min(ax1 - ax0, az1 - az0) + 1) // 2
+    for k in range(K + 1):
+        xa, xb, za, zb = ax0 + k, ax1 - k, az0 + k, az1 - k
+        if xa > xb or za > zb:
+            break
+        y = eave + k
+        mat = ROOF_GRAD[min(3, k * 4 // max(1, K))]
+        if xb - xa <= 1 or zb - za <= 1:                       # last strip: ridge
+            for x in range(xa, xb + 1):
+                for z in range(za, zb + 1):
+                    STATS_H["roof"] += _set_if_air(x, y, z, mat)
+                    _set_if_air(x, y + 1, z, ROOF_GRAD[3] + "_slab[type=bottom,waterlogged=false]")
+            cx_, cz_ = (xa + xb) // 2, (za + zb) // 2
+            _set_if_air(cx_, y + 2, cz_, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+            break
+        for x in range(xa, xb + 1):
+            for z in range(za, zb + 1):
+                if xa < x < xb and za < z < zb:
+                    continue
+                if (x in (xa, xb)) and (z in (za, zb)):
+                    b = mat                                    # hip line
+                elif z == za: b = f"{mat}_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+                elif z == zb: b = f"{mat}_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+                elif x == xa: b = f"{mat}_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]"
+                else:         b = f"{mat}_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]"
+                STATS_H["roof"] += _set_if_air(x, y, z, b)
+        if k >= 1:                                             # fill the step under this ring so no gaps show
+            for x in range(xa, xb + 1):
+                for z in range(za, zb + 1):
+                    if x in (xa, xb) or z in (za, zb):
+                        _set_if_air(x, y - 1, z, "deepslate_tiles")
+    # corbels under the overhang, every other cell
+    for (x, z, dx, dz) in ring:
+        if not corner(x, z) and (x - x0 + z - z0) % 2 == 0:
+            face = {(0, -1): "south", (0, 1): "north", (-1, 0): "east", (1, 0): "west"}[(dx, dz)]
+            STATS_H["corbel"] += _set_if_air(x + dx, eave - 1, z + dz,
+                                             f"deepslate_brick_stairs[facing={face},half=top,shape=straight,waterlogged=false]")
+    return len(doors)
+
+def houses(ps):
+    n = 0; d = 0
+    for p in ps:
+        if any(p["name"].endswith(k) for k in HOUSE_KINDS):
+            d += house_up(p); n += 1
+    print(f"houses closed + roofed: {n}, doors kept {d}", dict(STATS_H))
+
 def build(seed=SEED, edits=True):
     t0 = time.time()
     AM.terrain()
@@ -379,6 +493,7 @@ def build(seed=SEED, edits=True):
     ps = place_city(seed, edits)
     if edits:
         place_tower(ps)
+        houses(ps)
         start = (AM.TX + 7, -51, AM.TZ)
         R0, _ = walk_report(ps, start, "before furnishing")
         furnish(ps); lights(ps)
