@@ -200,7 +200,7 @@ class AnvilWorld:
                     # merge palettes
                     lookup = {p: i for i, p in enumerate(spal)}
                     used = np.unique(sub if m is None else sub[m])
-                    remap = np.zeros(max(used.max() + 1, 1), np.int32)
+                    remap = np.zeros(int(sub.max()) + 1, np.int32)        # sized for every cell (unmasked ones are indexed too)
                     for u in used:
                         st = pal[u]
                         if st not in lookup:
