@@ -30,7 +30,9 @@ _STAIR = {"bricks": "brick", "granite": "granite", "polished_granite": "polished
           "spruce_planks": "spruce", "acacia_planks": "acacia", "mud_bricks": "mud_brick", "red_sandstone": "red_sandstone",
           "smooth_red_sandstone": "smooth_red_sandstone", "jungle_planks": "jungle", "warped_planks": "warped",
           "prismarine_bricks": "prismarine_brick", "dark_prismarine": "dark_prismarine", "cut_sandstone": "sandstone",
-          "smooth_sandstone": "smooth_sandstone", "sandstone": "sandstone", "cobblestone": "cobblestone"}
+          "smooth_sandstone": "smooth_sandstone", "sandstone": "sandstone", "cobblestone": "cobblestone",
+          "resin_bricks": "resin_brick", "waxed_oxidized_cut_copper": "waxed_oxidized_cut_copper",
+          "waxed_weathered_cut_copper": "waxed_weathered_cut_copper"}
 def stair_of(full):
     return _STAIR.get(full, "red_sandstone")
 FENCE = "{}[east=false,north=false,south=false,west=false,waterlogged=false]"
@@ -359,10 +361,186 @@ def window(w, x, y, z, od, st, tall, sill=True, shutters=True, hood=None, flower
     if hood and w.get(ox, y + (2 if tall else 1), oz) == "air":
         w.set(ox, y + (2 if tall else 1), oz, stairs(hood, OPP[od], "top"))
 
+# ---- structured wall textures (user: "interesting texture and gradient, not completely random")
+TEX_MODE = "random"            # random (old) | gradient | strata | weathered
+WALL_GRAD = {                  # bottom -> top (clear steps in colour, dithered at the seams)
+    "adobe":     ["packed_mud", "mud_bricks", "terracotta", "white_terracotta"],
+    "timber":    ["light_gray_terracotta", "white_terracotta", "calcite"],
+    "townhouse": ["brown_terracotta", "red_terracotta", "terracotta", "orange_terracotta"],
+    "rich":      ["sandstone", "smooth_sandstone", "white_terracotta", "calcite"],
+}
+WALL_BANDS = {                 # repeating horizontal courses (mesa strata look), from the ground up
+    "adobe":     ["packed_mud", "terracotta", "terracotta", "mud_bricks", "white_terracotta", "terracotta"],
+    "timber":    ["white_terracotta", "calcite", "calcite", "light_gray_terracotta"],
+    "townhouse": ["red_terracotta", "terracotta", "terracotta", "orange_terracotta", "terracotta", "yellow_terracotta"],
+    "rich":      ["smooth_sandstone", "calcite", "calcite", "white_terracotta", "calcite"],
+}
+WALL_ACCENT = {"adobe": "brown_terracotta", "timber": "light_gray_terracotta", "townhouse": "brown_terracotta", "rich": "cut_sandstone"}
+
+def vnoise(a, b, s=0, sc=3.0):
+    """Smooth value noise in [0,1): blobby, so texture forms patches instead of single random blocks."""
+    fa, fb = a / sc, b / sc; ia, ib = math.floor(fa), math.floor(fb); ta, tb = fa - ia, fb - ib
+    ta, tb = ta * ta * (3 - 2 * ta), tb * tb * (3 - 2 * tb)
+    v = lambda i, j: h(i, 0, j, s)
+    return (v(ia, ib) * (1 - ta) + v(ia + 1, ib) * ta) * (1 - tb) + (v(ia, ib + 1) * (1 - ta) + v(ia + 1, ib + 1) * ta) * tb
+
+def wall_tex(style, x, y, z, gy, top, mode=None):
+    mode = mode or TEX_MODE
+    st = STYLE[style]
+    if mode == "random" or style not in WALL_GRAD:
+        return mix(st["wall"], x, y, z, 7)
+    u = x + z                                              # position along the wall
+    t = (y - gy) / max(1, top - gy)                        # 0 at the ground, 1 at the eaves
+    if mode == "strata":
+        band = WALL_BANDS[style]
+        k = int(y - gy + (vnoise(u, 0, 5, 6.0) > 0.72))    # courses wave by one block now and then
+        return band[k % len(band)]
+    g = WALL_GRAD[style]
+    f = t * (len(g) - 1) + (vnoise(u, y, 3, 2.5) - 0.5) * 1.1 + (h(x, y, z, 9) - 0.5) * 0.35   # soft dithered steps
+    b = g[max(0, min(len(g) - 1, int(round(f))))]
+    if mode == "weathered" and vnoise(u, y * 1.6, 11, 3.0) > 0.78:
+        b = WALL_ACCENT[style]                                 # grime / repair patches in clusters
+    return b
+
+QUOIN = "cut_red_sandstone"
+CORNICE = "sandstone"
+RELIEF = False                 # (rejected by the user: "random lines aren't depth")
+CHIMNEYS = False               # user: no chimneys
+FRAME = True
+
+def frame_walls(w, lv, gy, lh, style, front, shop):
+    """Real depth: a frame (corner + bay pillars every 4 blocks, floor lines) stays on the outer face and the wall
+    panels between pillars are set one block back, windows sitting in the recess on a sill. Adobe: only the
+    windows are set back (deep reveals). Door columns and shop fronts stay flush."""
+    if TEX_MODE == "random" or style == "slum" or not FRAME:
+        return
+    a0r, b0r = lv[0][0], lv[0][1]
+    for k, r in enumerate(lv):
+        yk = gy + lh * k
+        for d in ("north", "south", "east", "west"):
+            dx, _, dz = FACES[d]
+            cells = edge(r, d)
+            for i, (x, z) in enumerate(cells):
+                if i in (0, len(cells) - 1):
+                    continue
+                ix, iz = x - dx, z - dz
+                pillar = (x - a0r + z - b0r) % 4 == 0
+                col = [w.get(x, y, z) for y in range(yk + 1, yk + lh)]
+                if any("door" in b for b in col) or (k == 0 and d == front and shop):
+                    continue
+                if style == "adobe" and not any("glass" in b for b in col):
+                    continue
+                if pillar:
+                    if style != "adobe":
+                        for y in range(yk + 1, yk + lh):
+                            if is_solid_wall(w.get(x, y, z)):
+                                w.set(x, y, z, f"{st_frame(style)}")
+                    continue
+                if any(w.get(ix, y, iz) != "air" for y in range(yk + 1, yk + lh)):
+                    continue                                     # something inside (partition / stair): keep flush
+                for y in range(yk + 1, yk + lh):
+                    w.set(ix, y, iz, w.get(x, y, z)); w.set(x, y, z, "air")
+                if any("glass" in w.get(ix, y, iz) for y in range(yk + 1, yk + lh)) and "glass" not in w.get(ix, yk + 1, iz):
+                    w.set(x, yk + 1, z, slab(CORNICE, "bottom"))       # sill in the recess
+
+def is_solid_wall(b):
+    n = b.split("[")[0]
+    return n != "air" and "glass" not in n and "door" not in n and "trapdoor" not in n and "sign" not in n and "lantern" not in n
+
+def st_frame(style):
+    if style == "timber":
+        return "stripped_dark_oak_log[axis=y]"
+    return QUOIN if "[" in QUOIN or not QUOIN.endswith("_wood") else QUOIN + "[axis=y]"
+
+def add_relief(w, lv, gy, lh, style, front):
+    """Give flat walls depth: a stepped plinth (walkable slab), cornices of upside-down stairs at every floor line,
+    beam ends, and window sills/hoods - everything that sticks out is above head height except the plinth slab."""
+    if TEX_MODE == "random" or not RELIEF or style == "slum":
+        return
+    top = gy + lh * len(lv)
+    for k, r in enumerate(lv):
+        yk = gy + lh * k
+        for d in ("north", "south", "east", "west"):
+            dx, _, dz = FACES[d]
+            cells = edge(r, d)
+            for i, (x, z) in enumerate(cells):
+                ox, oz = x + dx, z + dz
+                if k == 0 and w.get(ox, gy + 1, oz) == "air" and w.get(ox, gy, oz) != "air" and "door" not in w.get(x, gy + 1, z):
+                    w.set(ox, gy + 1, oz, slab(CORNICE, "bottom"))                       # plinth step
+                cy = yk + lh - 1                                                         # floor line / eave line
+                if cy >= gy + 3 and w.get(ox, cy, oz) == "air":
+                    if style == "adobe" or style == "timber":
+                        if i % 2 == 0:
+                            w.set(ox, cy, oz, f"stripped_spruce_log[axis={'z' if d in ('north', 'south') else 'x'}]")   # vigas / joists
+                    else:
+                        w.set(ox, cy, oz, stairs(CORNICE, OPP[d], "top"))                 # cornice
+                # window sill + hood: find panes in this wall
+                for y in range(yk + 1, yk + lh):
+                    if "glass_pane" in w.get(x, y, z) and "glass_pane" not in w.get(x, y - 1, z):
+                        if y - 1 >= gy + 2 and w.get(ox, y - 1, oz) == "air":
+                            w.set(ox, y - 1, oz, stairs(CORNICE, OPP[d], "top"))         # sill
+                        yt = y
+                        while "glass_pane" in w.get(x, yt + 1, z): yt += 1
+                        if yt + 1 < top and w.get(ox, yt + 1, oz) == "air" and yt + 1 != cy:
+                            w.set(ox, yt + 1, oz, slab(CORNICE, "top"))                    # hood
+
+TRIM = "smooth_sandstone"
+def pale(x, y, z):
+    return mix(PALE, x, y, z) if TEX_MODE == "random" else TRIM                  # clean trim instead of speckles
+
+# Colour schemes (user: "its the colors they look bad"). Each: per-style wall gradient (bottom -> top) + base course,
+# roof gradients (tile roofs for townhouses/villas, timber roofs), quoins, trim, shutters.
+SCHEMES = {
+    "desert_cream": dict(cornice="sandstone", 
+        walls={"townhouse": ["sandstone", "smooth_sandstone", "smooth_sandstone", "white_terracotta"],
+               "rich": ["smooth_sandstone", "calcite", "calcite"],
+               "adobe": ["mud_bricks", "smooth_sandstone", "smooth_sandstone"],
+               "timber": ["smooth_sandstone", "calcite"]},
+        base="cut_sandstone", tile=["bricks", "resin_bricks", "resin_bricks", "resin_bricks"],
+        timber_roof=["spruce_planks", "spruce_planks", "dark_oak_planks", "dark_oak_planks"],
+        quoin="cut_sandstone", trim="chiseled_sandstone", shutter="spruce_trapdoor"),
+    "whitewash_teal": dict(cornice="polished_diorite", 
+        walls={"townhouse": ["smooth_sandstone", "white_terracotta", "calcite", "calcite"],
+               "rich": ["calcite", "white_concrete", "white_concrete"],
+               "adobe": ["white_terracotta", "calcite", "calcite"],
+               "timber": ["calcite", "white_concrete"]},
+        base="smooth_stone", tile=["dark_prismarine", "prismarine_bricks", "prismarine_bricks", "prismarine_bricks"],
+        timber_roof=["dark_prismarine", "dark_prismarine", "prismarine_bricks", "prismarine_bricks"],
+        quoin="smooth_stone", trim="polished_diorite", shutter="warped_trapdoor"),
+    "adobe_earth": dict(cornice="spruce", 
+        walls={"townhouse": ["packed_mud", "mud_bricks", "mud_bricks"],
+               "rich": ["mud_bricks", "smooth_sandstone", "smooth_sandstone"],
+               "adobe": ["packed_mud", "packed_mud", "mud_bricks"],
+               "timber": ["mud_bricks", "smooth_sandstone"]},
+        base="packed_mud", tile=["dark_oak_planks", "spruce_planks", "spruce_planks", "spruce_planks"],
+        timber_roof=["dark_oak_planks", "dark_oak_planks", "spruce_planks", "spruce_planks"],
+        quoin="stripped_spruce_wood", trim="stripped_spruce_wood", shutter="spruce_trapdoor"),
+    "red_rock_copper": dict(cornice="smooth_sandstone", 
+        walls={"townhouse": ["red_sandstone", "cut_red_sandstone", "smooth_red_sandstone", "smooth_red_sandstone"],
+               "rich": ["smooth_red_sandstone", "smooth_sandstone", "smooth_sandstone"],
+               "adobe": ["red_sandstone", "smooth_red_sandstone", "smooth_red_sandstone"],
+               "timber": ["smooth_red_sandstone", "smooth_sandstone"]},
+        base="cut_red_sandstone", tile=["waxed_oxidized_cut_copper", "waxed_weathered_cut_copper", "waxed_weathered_cut_copper", "waxed_oxidized_cut_copper"],
+        timber_roof=["waxed_weathered_cut_copper", "waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper"],
+        quoin="cut_red_sandstone", trim="smooth_sandstone", shutter="dark_oak_trapdoor"),
+}
+
+def apply_scheme(name):
+    global QUOIN, TRIM
+    sc = SCHEMES[name]
+    for st, g in sc["walls"].items():
+        WALL_GRAD[st] = g
+        STYLE[st]["base"] = [(sc["base"], 1)]
+        STYLE[st]["shutter"] = sc["shutter"]
+    GRAD_TILE[:] = sc["tile"]; GRAD_DARK[:] = sc["timber_roof"]
+    QUOIN, TRIM = sc["quoin"], sc["trim"]
+    global CORNICE; CORNICE = sc["cornice"]
+
 def house(w, rect, gy, style, floors, roofk, front, shop=None, rich=False, rnd=None, lh=4, grad=None, steps=False):
     st = STYLE[style]
     x0, z0, x1, z1 = rect
-    tex = lambda x, y, z: mix(st["wall"], x, y, z, 7)
+    _top = gy + lh * floors
+    tex = lambda x, y, z: wall_tex(style, x, y, z, gy, _top)
     btex = lambda x, y, z: mix(st["base"], x, y, z, 8)
     lv = []
     r = rect
@@ -393,7 +571,7 @@ def house(w, rect, gy, style, floors, roofk, front, shop=None, rich=False, rnd=N
                     elif st["frame"] and (corner or (x - a0 + z - b0) % 4 == 0):
                         b = f"{st['frame']}[axis=y]"
                     elif style in ("townhouse", "rich") and corner:
-                        b = mix(PALE, x, y, z) if (y // 2) % 2 else "cut_red_sandstone"
+                        b = pale(x, y, z) if (y // 2) % 2 else (QUOIN if TEX_MODE != "random" else "cut_red_sandstone")
                     else:
                         b = tex(x, y, z)
                     w.set(x, y, z, b)
@@ -402,7 +580,7 @@ def house(w, rect, gy, style, floors, roofk, front, shop=None, rich=False, rnd=N
                     ax = "x" if z in (b0, b1) else "z"
                     w.set(x, yk + lh - 1 if k == len(lv) - 1 else yk + lh - 1, z, f"{st['frame']}[axis={ax}]") if not corner else None
                 elif style in ("townhouse", "rich") and not corner:
-                    w.set(x, yk + lh - 1, z, mix(PALE, x, yk, z))
+                    w.set(x, yk + lh - 1, z, pale(x, yk, z))
         # jetty corbels under the overhang
         if style == "timber" and k > 0:
             for (x, z) in edge(r, front):
@@ -412,12 +590,18 @@ def house(w, rect, gy, style, floors, roofk, front, shop=None, rich=False, rnd=N
         for d in ("north", "south", "east", "west"):
             cells = edge(r, d)[1:-1]
             for i, (x, z) in enumerate(cells):
-                if i % 3 != 1 or (st["frame"] and (x - a0 + z - b0) % 4 == 0):
+                if TEX_MODE == "random":
+                    if i % 3 != 1 or (st["frame"] and (x - a0 + z - b0) % 4 == 0):
+                        continue
+                elif (x - a0 + z - b0) % 4 != 2 or i in (0, len(cells) - 1):       # framed: one window per bay, centred
                     continue
                 if k == 0 and d == front and (shop or i == len(cells) // 2 or abs(i - len(cells) // 2) <= 1):
                     continue
-                window(w, x, yk + 2, z, d, st, tall=style != "adobe" and style != "slum",
-                       hood=("sandstone" if style in ("townhouse", "rich") else None))
+                if TEX_MODE == "random":
+                    window(w, x, yk + 2, z, d, st, tall=style != "adobe" and style != "slum",
+                           hood=("sandstone" if style in ("townhouse", "rich") else None))
+                else:                                   # framed walls: bare window, the recess gives the depth
+                    window(w, x, yk + 2, z, d, st, tall=style != "adobe", sill=False, shutters=False, hood=None)
         # vigas (adobe): log beams poking out under the roof line
         if style == "adobe":
             for d in (front, OPP[front]):
@@ -427,6 +611,7 @@ def house(w, rect, gy, style, floors, roofk, front, shop=None, rich=False, rnd=N
                         w.set(x + dx, yk + lh - 1, z + dz, f"stripped_spruce_log[axis={'z' if d in ('north', 'south') else 'x'}]")
     # front door + shop front + awning + sign + goods
     r0 = lv[0]; cells = edge(r0, front)
+    _relief_later = (lv, gy, lh, style, front)
     mid = cells[len(cells) // 2]
     door(w, mid[0], gy + 1, mid[1], st["door"], front)
     w.set(mid[0], gy + 3, mid[1], "chiseled_red_sandstone" if style != "timber" else "stripped_dark_oak_log[axis=y]")
@@ -459,18 +644,20 @@ def house(w, rect, gy, style, floors, roofk, front, shop=None, rich=False, rnd=N
             if nxt == r:
                 continue
             yk = gy + lh * (k + 1)
-            flat_roof(w, r, yk, (lambda x, y, z: tex(x, y, z)) if style == "adobe" else (lambda x, y, z: mix(PALE, x, y, z)),
+            flat_roof(w, r, yk, (lambda x, y, z: tex(x, y, z)) if style == "adobe" else (lambda x, y, z: pale(x, y, z)),
                       cap="mud_brick_slab" if style == "adobe" else "smooth_sandstone_slab", notch=style == "adobe",
                       terrace=0.06 if rich or style != "adobe" else 0.03, exclude=nxt)
-        if style == "adobe":     # kiva ladder poles + horno oven
+        if style == "adobe" and TEX_MODE == "random":     # kiva ladder poles + horno oven
             tx, tz = (top[0] + top[2]) // 2, (top[1] + top[3]) // 2
             w.set(tx, yt + 1, tz, FENCE.format("spruce_fence")); w.set(tx, yt + 2, tz, FENCE.format("spruce_fence"))
     else:
         ch = None
-        if style in ("timber", "townhouse"):
+        if style in ("timber", "townhouse") and (TEX_MODE == "random" or CHIMNEYS):
             ch = (top[0] + 1, top[3] - 1) if h(top[0], 0, top[1], 2) < 0.5 else (top[2] - 1, top[1] + 1)
         roof(w, top, yt, roofk, g, tex, chimney=ch)
         # lower step roofs for multi-rect levels (timber jetty covers the base)
+    add_relief(w, *_relief_later)
+    frame_walls(w, lv, gy, lh, style, front, shop)
     return lv
 
 def shrink(r, side, n):
@@ -488,6 +675,18 @@ def grow(r, side, n):
     return shrink(r, side, -n)
 
 # ------------------------------------------------------------------ slum shack
+SHACK_BOARDS = ["spruce_planks", "oak_planks", "spruce_planks", "dark_oak_planks", "oak_planks", "birch_planks"]
+
+def shack_tex(x, y, z, gy, s):
+    if TEX_MODE == "random":
+        return mix(STYLE["slum"]["wall"], x, y, z, s + (y > gy + 1))
+    if y == gy + 1:                                     # mud skirting at the bottom
+        return "mud_bricks" if vnoise(x + z, 0, s, 2.0) > 0.35 else "packed_mud"
+    u = x + z
+    plank = SHACK_BOARDS[int(vnoise(u, 0, s + 1, 1.5) * len(SHACK_BOARDS)) % len(SHACK_BOARDS)]   # vertical boards
+    if vnoise(u, y * 1.5, s + 7, 2.0) > 0.8:                                                        # patched sections
+        plank = "stripped_spruce_log[axis=y]" if h(x, y, z, s) < 0.5 else "barrel[facing=up,open=false]"
+    return plank
 def shack(w, rect, gy, kind, front, s=0):
     x0, z0, x1, z1 = rect
     st = STYLE["slum"]
@@ -504,7 +703,7 @@ def shack(w, rect, gy, kind, front, s=0):
             w.set(x, gy, z, mix([("oak_planks", 2), ("coarse_dirt", 1)], x, gy, z, s) if not per else mix(st["base"], x, gy, z, s))
             for y in range(gy + 1, gy + hgt + 1):
                 if per:
-                    w.set(x, y, z, mix(st["wall"], x, y, z, s + (y > gy + 1)))
+                    w.set(x, y, z, shack_tex(x, y, z, gy, s))
                 else:
                     w.set(x, y, z, "air")
     # lean roof: higher at the back, slabs + tarp patches
@@ -513,10 +712,15 @@ def shack(w, rect, gy, kind, front, s=0):
         for z in range(z0 - 1, z1 + 2):
             along = (x - x0) * -fdx + (z - z0) * -fdz
             hi = h(x, 0, z, s) < 0.5
-            mat = mix([("oak", 3), ("spruce", 2), ("dark_oak", 2), ("birch", 1)], x, 0, z, s)
+            if TEX_MODE == "random":
+                mat = mix([("oak", 3), ("spruce", 2), ("dark_oak", 2), ("birch", 1)], x, 0, z, s)
+            else:                                   # one timber per roof, a second for the patched strip
+                woods = ["spruce", "dark_oak", "oak", "spruce"]
+                mat = woods[int(h(x0, 0, z0, s) * 4)] if vnoise(x - z, 0, s + 3, 2.5) < 0.7 else woods[int(h(x0, 1, z0, s) * 4)]
+                hi = along % 2 == 0
             b = f"{mat}_slab[type={'top' if hi else 'bottom'},waterlogged=false]"
-            if h(x, 1, z, s) < 0.12:
-                b = mix([("brown_wool", 1), ("green_wool", 1), ("light_gray_wool", 1), ("orange_wool", 1)], x, 2, z, s)
+            if (h(x, 1, z, s) < 0.12) if TEX_MODE == "random" else (vnoise(x, z, s + 9, 2.0) > 0.82):
+                b = mix([("brown_wool", 1), ("green_wool", 1), ("light_gray_wool", 1), ("orange_wool", 1)], *((x, 2, z) if TEX_MODE == "random" else (x0, 2, z0)), s)
             w.set(x, gy + hgt + 1, z, b)
     cells = edge(rect, front); m = cells[len(cells) // 2]
     w.set(m[0], gy + 1, m[1], "air"); w.set(m[0], gy + 2, m[1], "air")
