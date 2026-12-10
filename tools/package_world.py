@@ -4,7 +4,7 @@ Every part is a normal zip with paths starting "Super Tuff World/"; extract ALL 
 Part 1 holds level.dat + small files; the rest hold region files. Writes SHA256SUMS.txt.
 """
 import os, sys, zipfile, hashlib
-LIMIT = 1900 * 1024 * 1024
+LIMIT = int(os.environ.get("PART_MB", "1900")) * 1024 * 1024     # raw bytes per part (region files zip to ~50%)
 
 def main(world, out):
     os.makedirs(out, exist_ok=True)
