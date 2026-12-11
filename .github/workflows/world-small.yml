@@ -1,0 +1,48 @@
+name: Small-zip world release
+on:
+  push:
+    branches: [world-small]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  small:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC: world-v2
+      DST: world-v2-small
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
+          df -h /
+      - uses: actions/checkout@v4
+      - name: Download and extract world-v2 (one zip at a time)
+        run: |
+          mkdir -p src dl
+          gh release download "$SRC" --repo "$GITHUB_REPOSITORY" -p SHA256SUMS.txt -D dl
+          for n in $(seq -w 1 20); do
+            f=super-tuff-world-part$n.zip
+            gh release download "$SRC" --repo "$GITHUB_REPOSITORY" -p "$f" -D dl
+            (cd dl && grep " $f\$" SHA256SUMS.txt | sha256sum -c -)
+            unzip -q -o "dl/$f" -d src; rm "dl/$f"
+          done
+          du -sh src/world; df -h /
+      - name: Repack into zips under 95 MB
+        run: |
+          mkdir -p out
+          python3 tools/repack_small.py src out/stw 95
+          cd out && sha256sum *.zip > SHA256SUMS.txt
+          ls | wc -l; du -sh .
+      - name: Publish release
+        run: |
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$DST"
+          (cd out && for f in stw*.zip; do echo "$base/$f"; done) > out/URLS.txt
+          gh release delete "$DST" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$DST" out/URLS.txt out/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Super Tuff World v2, small zips (Minecraft 1.21.11)" \
+            --notes "Same world as world-v2, split into zips under 95 MB. Every zip opens on its own: unzip all of them into the server's main folder (they fill one 'world' folder). URLS.txt lists every download link."
+          cd out && ls stw*.zip | xargs -n 20 gh release upload "$DST" --repo "$GITHUB_REPOSITORY"
+          gh release view "$DST" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets|length'
