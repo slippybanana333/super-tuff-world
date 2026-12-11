@@ -220,15 +220,8 @@ class Canvas:
     def set_be(self, x, y, z, bid, data):
         self.bes[(x, y, z)] = (bid, data); self.dirty.add((x >> 4, z >> 4))
     def height(self, x, z, kind="ocean_floor", ylo=-64, yhi=319):
-        """top y of a non-air (ocean_floor: also non-liquid, non-plant) block"""
-        for y in range(yhi, ylo - 1, -1):
-            b = self.get(x, y, z)
-            if is_air(b):
-                continue
-            if kind == "ocean_floor" and (is_liquid(b) or not solid_render(b) and "leaves" not in b):
-                continue
-            return y
-        return ylo
+        """top y of a solid block (OCEAN_FLOOR_WG - 1): not air, liquid, plant or tree"""
+        return self.top(x, z, "floor")
     def top(self, x, z, kind="wg"):
         """highest y whose block counts as ground (wg: not air/plants/trees, water counts; floor: also not water)"""
         c, secs = self._col(x >> 4, z >> 4)

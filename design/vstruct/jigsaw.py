@@ -547,9 +547,9 @@ def place_element(cv, el, pos, rot, ref, rnd, sid, liquid="apply_waterlogging"):
 def rot_vec(p, rot):
     x, y, z = p
     if rot == 0: return x, y, z
-    if rot == 1: return -z, y, x
-    if rot == 2: return -x, y, -z
-    return z, y, -x
+    if rot == 1: return 1.0 - z, y, x
+    if rot == 2: return 1.0 - x, y, 1.0 - z
+    return z, y, 1.0 - x
 
 # ------------------------------------------------------------------ terrain adaptation (approximate beardifier)
 NATURAL = ("stone", "deepslate", "dirt", "grass_block", "podzol", "mycelium", "coarse_dirt", "rooted_dirt", "sand", "red_sand",
