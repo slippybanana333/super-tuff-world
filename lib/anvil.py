@@ -156,8 +156,16 @@ def modernize_chunk(c):
 # ------------------------------------------------------------------ world
 class AnvilWorld:
     """a world folder; regions are loaded lazily and written on save()"""
-    def __init__(self, folder):
-        self.folder = folder; self.regions = {}; self.ent_regions = {}; self.ents = {}
+    def __init__(self, folder, cols=None):
+        """cols=(rx0, rx1): only region columns rx0..rx1 (inclusive) are touched (one GitHub Actions stripe each)"""
+        self.folder = folder; self.regions = {}; self.ent_regions = {}; self.ents = {}; self.cols = cols
+
+    def owns(self, cx):
+        return self.cols is None or self.cols[0] <= (cx >> 5) <= self.cols[1]
+
+    def flush(self):
+        """write and forget every loaded region (keeps memory bounded during big passes)"""
+        self.save(); self.regions = {}; self.ent_regions = {}
 
     def region(self, rx, rz, kind="region"):
         d = self.regions if kind == "region" else self.ent_regions
@@ -180,6 +188,7 @@ class AnvilWorld:
         pal = [RENAMES.get(p.split("[")[0], p.split("[")[0]) + (p[len(p.split("[")[0]):]) for p in pal]
         bes = block_entities or {}
         for cx in range(x0 >> 4, (x0 + W - 1 >> 4) + 1):
+            if not self.owns(cx): continue
             for cz in range(z0 >> 4, (z0 + L - 1 >> 4) + 1):
                 c = self.chunk(cx, cz)
                 modernize_chunk(c)
@@ -236,6 +245,7 @@ class AnvilWorld:
         keep(x, z) -> bool (vectorised over numpy arrays) limits the columns touched. Returns the count replaced."""
         n = 0
         for cx in range(cx0, cx1 + 1):
+            if not self.owns(cx): continue
             for cz in range(cz0, cz1 + 1):
                 c = self.chunk(cx, cz, create=False)
                 if c is None: continue
@@ -264,6 +274,7 @@ class AnvilWorld:
 
     def add_entity(self, nbt_compound, x, z):
         """nbt_compound: full entity NBT (with id, Pos, ...) as nbtlib Compound"""
+        if not self.owns(int(math.floor(x)) >> 4): return
         self.ents.setdefault((int(math.floor(x)) >> 4, int(math.floor(z)) >> 4), []).append(nbt_compound)
 
     def save(self):
