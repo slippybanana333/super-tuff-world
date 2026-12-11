@@ -16,7 +16,7 @@ part, z, made = 0, None, []
 def new():
     global part, z
     part += 1
-    name = f"{prefix}{part:03d}.zip"; made.append(name)
+    name = f"{prefix}{part:d}.zip"; made.append(name)
     z = zipfile.ZipFile(name, "w", zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True)
 new()
 for arc, p in files:
