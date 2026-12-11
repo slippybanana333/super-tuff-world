@@ -35,14 +35,14 @@
   "snowy_beach"
  ],
  "maze_fix": {
-  "carved_blocks": 228658,
-  "pocket_cells": 254578,
+  "carved_blocks": 227485,
+  "pocket_cells": 254586,
   "clearing_cells": 286259,
   "clearing_reached": 286151,
-  "ring_floor": 13636802,
-  "ring_floor_reached": 13382224
+  "ring_floor": 13636965,
+  "ring_floor_reached": 13382379
  },
  "hmin": -44,
- "hmax": 281,
- "secs": 508
+ "hmax": 325,
+ "secs": 562
 }
