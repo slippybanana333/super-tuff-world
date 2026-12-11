@@ -263,10 +263,18 @@ def sinkhole(X, Z):
               + 5 * smooth(0.92, 0.95, d) * (1 - smooth(0.99, 1.02, d))
     return out
 
+def maze_roll(X, Z):
+    """rolling passage floor (user: the maze floor was dead flat): low dunes and dips of about +-5 blocks,
+    gone near the centre clearing (the sinkhole rim + the Descent Tower bridge need their fixed height)"""
+    t = SPEC["maze"]
+    r = np.hypot(X - t["x"], Z - t["z"])
+    k = smooth(t.get("clear_r", 340) + 20, t.get("clear_r", 340) + 120, r)
+    return k * (4.0 * cfbm(X, Z, 110, 3, 81) + 1.5 * cfbm(X, Z, 28, 2, 82))
+
 def relief(X, Z, fade, ero, mz):
     plat, spires, var = mesa_delta(X, Z)
     outer, inner = town_rings(X, Z)
-    mh = maze_field(X, Z) if np.max(mz) > 0.01 else 0
+    mh = maze_field(X, Z) + maze_roll(X, Z) if np.max(mz) > 0.01 else 0
     return fade * (outer * (1 - mz) * (plat + spires * ero) + mz * mh + inner * var) - sinkhole(X, Z)
 
 def detail(X, Z, amp, ridge):

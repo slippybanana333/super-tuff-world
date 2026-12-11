@@ -41,13 +41,13 @@ simulation-distance=4
 spawn-protection=0
 max-tick-time=-1
 pause-when-empty-seconds=-1
-sync-chunk-writes=false
+sync-chunk-writes=true
 motd=Super Tuff World generator
 EOF
 
 start_server() {   # $1 = log file
   rm -f cmd; touch cmd
-  ( tail -n +1 -f cmd | java -Xms4g -Xmx11g -XX:+UseG1GC -jar server.jar nogui > "$1" 2>&1 ) &
+  ( tail -n +1 -f cmd | java -Xms4g -Xmx12g -XX:+UseG1GC -jar server.jar nogui > "$1" 2>&1 ) &
   for i in $(seq 1 600); do grep -q 'Done (' "$1" && return 0; grep -qE 'Exception in server tick|Failed to start' "$1" && break; sleep 2; done
   tail -50 "$1"; echo "server did not start"; exit 1
 }
@@ -76,6 +76,8 @@ if [ ! -f GEN_DONE ]; then
     sleep 60
     if ! pgrep -f "server.jar nogui" > /dev/null; then tail -60 gen.log; echo "server died"; exit 1; fi
     m=$(( ($(date +%s) - t0) / 60 ))
+    # save as we go: one save of ~80k unsaved chunks at the end ran out of heap (first Actions run)
+    [ $((m % 5)) = 0 ] && cmd "save-all"
     if [ $((m % 5)) = 0 ]; then grep "\[Chunky\]" gen.log | tail -1 || true; free -g | head -2; fi
   done
   grep "Task finished" gen.log

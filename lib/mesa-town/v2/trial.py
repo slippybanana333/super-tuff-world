@@ -1,4 +1,4 @@
-"""Secret fireplace door in the keep + spiral stair + vanilla trial chamber turned into a farm.
+"""Secret fireplace door in the keep + spiral stair (down to the real vanilla trial chamber, see design/castle_trials.py).
 
 Everything here is survival-legit vanilla: trial spawners carry the exact vanilla configs (copied inline
 from the game's data/minecraft/trial_spawner/*.json), vaults the vanilla reward configs.
@@ -344,7 +344,10 @@ def farm(w, Fx, Fz, floor=2):
     return info
 
 def build(w, C=300, gy=42):
-    s = spiral(w, C, gy, bottom_feet=3)
-    c = chamber(w, C, floor=2)
+    """Fireplace door + the spiral stair down to the bottom of the city box. The trial chamber itself is a REAL vanilla
+    one (built from the game's own pieces) deep under the keep, stamped into the world by design/castle_trials.py, which
+    also continues this spiral down to it. (The old drop-shaft farm, chamber() + farm() below, is no longer built: the
+    user found floating spawners not vanilla-looking.)"""
+    s = spiral(w, C, gy, bottom_feet=w.ymin + 1)
     f = fireplace(w, C, gy)
-    return dict(fireplace=f, spiral=s, chamber=c)
+    return dict(fireplace=f, spiral=s)

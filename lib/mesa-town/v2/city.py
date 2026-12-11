@@ -27,6 +27,27 @@ H = np.zeros((N, N), int)
 H[R < RM] = YM; H[R < RU] = YU
 ridge = (R > RS + 12) & (wild > 0.52)
 H[ridge] = np.where(wild[ridge] > 0.6, 30, 16)
+# ---- relief (user: "everything is super flat ... should look more vanilla"): gentle rolling ground inside each tier.
+# It fades to 0 at the tier cliffs/walls, the avenue + ramps, the castle and every non-house feature (plazas, markets,
+# farms, wells, halls, gates, ramps, the iron farm, the fighting pit), which are built for a level tier.
+def _sm(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+RELIEF = np.ones((N, N))
+RELIEF *= _sm(6, 16, np.minimum.reduce([abs(R - RU), abs(R - RM), abs(R - RS)]))
+RELIEF *= np.where(Z > C, _sm(10, 18, abs(X - C)), 1)
+RELIEF *= _sm(44, 56, np.maximum(abs(X - C), abs(Z - C)))
+def _rect_d(x0, z0, x1, z1):
+    return np.maximum(np.maximum(x0 - X, 0), np.maximum(X - x1, 0)) + np.maximum(np.maximum(z0 - Z, 0), np.maximum(Z - z1, 0))
+for _f in P["features"]:
+    if _f["kind"] not in ("villa", "mid", "slum", "tower") or "stilt" in _f["label"] or "tower" in _f["label"]:
+        RELIEF *= _sm(4, 12, _rect_d(*_f["rect"]))
+for (_cx, _cz) in ((300, 134), (209, 95)):          # iron farm, fighting pit (features.py, fixed spots)
+    RELIEF *= _sm(26, 36, np.hypot(X - _cx, Z - _cz))
+_rel = fbm(N, N, 70, np.random.default_rng(11), 3)
+_rel = (_rel - _rel.mean()) / (_rel.std() * 2.2 + 1e-9)                      # ~ -1 .. 1
+AMP = np.where(R < RU, 3.0, np.where(R < RM, 4.0, np.where(R < RS + 12, 4.0, 0.0)))
+_lift = np.where((R >= RM) & (R < RS + 12), (np.clip(_rel, -1, 1) + 1) / 2, np.clip(_rel, -1, 1))   # slums: raise only
+H = H + np.round(AMP * _lift * RELIEF).astype(int)
 BANDS = ["orange_terracotta", "terracotta", "yellow_terracotta", "orange_terracotta", "white_terracotta",
          "red_terracotta", "brown_terracotta", "orange_terracotta", "light_gray_terracotta", "terracotta"]
 ids = {b: w.id(b) for b in BANDS + ["red_sand", "grass_block[snowy=false]", "coarse_dirt", "red_sandstone"]}
@@ -111,6 +132,10 @@ def gatehouse(cz_face, gy, r, h_, width, flag):
     w.set(C, gy + 10, cz_face + 3, "chiseled_sandstone")
 gatehouse(C + RM - 4, YM, 5, 22, 10, ("red", "yellow"))
 gatehouse(C + RU - 4, YU, 4, 17, 8, ("white", "yellow"))
+import gates
+GATES, _gone = gates.build(w, C, RU, YU, RM, YM, ground, P["features"])
+P["features"] = [f for i, f in enumerate(P["features"]) if i not in _gone]      # homes cleared for the gate towers
+print("gate towers:", [(t["R"], t["out"], t.get("shift"), t.get("removed")) for t in GATES])
 
 # ---- castle: moat, curtain wall, corner towers, gatehouse, keep, courtyard
 gy = YU; K = P["CASTLE"]; m0, m1 = P["MOAT"]
@@ -189,11 +214,35 @@ def acacia(x, gy, z):
             if abs(dx) + abs(dz) <= 3 and w.get(x + dx, gy + 5, z + dz) == "air":
                 w.set(x + dx, gy + 5, z + dz, "acacia_leaves[distance=1,persistent=true,waterlogged=false]")
 
+# ---- house pads: level the plot at the house floor (foundation on the low side, cut on the high side) and blend
+# its edge into the rolling street with steps of at most 1 block. Columns claimed by earlier plots are left alone.
+CLAIMED = np.zeros((N, N), bool)
+def pad(rect, gy, margin, blend, found):
+    x0, z0, x1, z1 = rect
+    for x in range(max(0, x0 - margin - blend), min(N, x1 + margin + blend + 1)):
+        for z in range(max(0, z0 - margin - blend), min(N, z1 + margin + blend + 1)):
+            if CLAIMED[x, z]: continue
+            d = max(x0 - margin - x, 0, x - x1 - margin) + max(z0 - margin - z, 0, z - z1 - margin)
+            h = int(H[x, z])
+            t = gy if d == 0 else int(round(gy + (h - gy) * min(1.0, d / (blend + 1))))
+            if t == h: continue
+            surf = w.get(x, h, z)
+            if t < h:
+                for y in range(t + 1, h + 1): w.set(x, y, z, "air")
+            else:
+                for y in range(h, t): w.set(x, y, z, found if d == 0 else surf if y == h else "coarse_dirt" if "grass" in surf else surf)
+            w.set(x, t, z, surf); H[x, z] = t
+    CLAIMED[max(0, x0 - margin):x1 + margin + 1, max(0, z0 - margin):z1 + margin + 1] = True
+
 # ---- buildings
+TRADE_HALL = [282, 217, 296, 231]       # upper-city manor (gable roof), front south
 STALL = ["red", "orange", "yellow", "cyan", "lime", "blue", "white", "purple"]
 for f in P["features"]:
     k = f["kind"]; x0, z0, x1, z1 = f["rect"]; lab = f["label"]; fr = f.get("front") or "south"
     gy = g((x0 + x1) // 2, (z0 + z1) // 2)
+    if k in ("villa", "mid", "slum"):
+        pad((x0, z0, x1, z1), gy, {"villa": 2, "mid": 0, "slum": 0}[k], {"villa": 3, "mid": 2, "slum": 2}[k],
+            {"villa": "polished_andesite", "mid": "mud_bricks", "slum": "cobblestone"}[k])
     CUR = dict(f, gy=gy, parts=[]); BLD.append(CUR)
     if k == "villa":
         rect = (x0, z0, x1, z1)
@@ -229,6 +278,10 @@ for f in P["features"]:
                 w.set(x + dx, gy + 5, z + dz, A.WALLB.format("sandstone_wall"))
         elif "gable" in lab:
             A.house(w, rect, gy, "rich", 2, "gable", fr, rich=True, grad=A.GRAD_TILE)
+            if list(rect) == TRADE_HALL:            # user request: an SMP villager trading hall instead of a villa
+                import tradehall
+                CUR["kind"] = "trading_hall"; CUR["label"] = "Merchants' Trading Hall"
+                CUR["hall"] = tradehall.build(w, rect, gy, fr)
         else:
             A.house(w, rect, gy, "rich", 2 + (x0 + z0) % 2, "hip" if (x0 + z0) % 3 else "flat", fr, rich=True,
                     grad=[A.GRAD_TILE, A.GRAD_TEAL, A.GRAD_DARK][(x0 * 3 + z0) % 3])

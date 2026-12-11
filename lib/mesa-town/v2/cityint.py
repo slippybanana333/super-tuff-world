@@ -681,6 +681,11 @@ def build(w, BLD):
             r.keep = keep & cells
             church_floor(r, front)
             rooms.append((b, r)); continue
+        if k == "trading_hall":                     # built complete by tradehall.py; only record the aisle as a room
+            (ax, az), gy = b["hall"]["aisle"], b["hall"]["gy"]
+            cells = flood(w, gy + 1, *b["rect"], [(ax, az)])
+            rooms.append((b, Room(w, cells, gy + 1, "trading_hall", bi * 101, [(ax, az)], [])))
+            continue
         if k == "tent":
             x0, z0, x1, z1 = b["rect"]; gy = b["gy"]
             F.bed(w, x0 + 1, gy + 1, z0, "south", ["brown", "light_gray", "white"][bi % 3])

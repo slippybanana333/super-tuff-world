@@ -315,6 +315,12 @@ def run(city, info, rooms, verbose=True):
     for col, rx, rz in info["fight_pit"]["rooms"]:
         spots[col + " corner"] = (rx + 2, -2, rz + 2)
     if info["cave"].get("exit"): spots["cave exit"] = info["cave"]["exit"]
+    for t in getattr(city, "GATES", []):
+        if t.get("failed"):
+            F("gate tower could not be placed", (t["R"], t["out"]))
+            continue
+        spots[f"gate tower R{t['R']} {t['out']} bottom"] = t["bottom"]
+        spots[f"gate tower R{t['R']} {t['out']} top"] = t["top"]
     for k, (x, y, z) in spots.items():
         if not any(ok_near(x, yy, z, 2) for yy in (y - 1, y, y + 1)):
             F("feature not reachable", (k, (x, y, z)))

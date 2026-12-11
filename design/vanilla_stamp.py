@@ -22,7 +22,6 @@ import layout as L
 
 BLEND = 200                     # blend ring width (blocks)
 MAZE_PAD = 30                   # full-strength maze terrain out to rmax + MAZE_PAD
-CITY_PAD = 24                   # full-strength flat city ground this far past the city box
 
 # ------------------------------------------------------------------ block classes
 TERRA = ["terracotta", "white_terracotta", "orange_terracotta", "yellow_terracotta", "brown_terracotta", "red_terracotta",
@@ -89,28 +88,63 @@ def maze_zone(xlim):
     print(f"maze zone {x1 - x0}x{z1 - z0} ready in {time.time() - t0:.0f}s, maze_fix {st}", flush=True)
     return z
 
-def city_zone(c_world, xlim):
-    """flat ground around the Canyon City box at the height of the nearest box-edge column, then the blend ring"""
+CITY_BLEND = 110                # vanilla badlands -> city ground over this many blocks past the city's footprint
+
+def city_footprint(c, info):
+    """[x, z] bool over the city box: the columns the city stamp writes. Everything inside the slums' edge, every column
+    holding anything that is not plain terrain (roads, the canyon pass, the smugglers' tunnel + cave, wells...), grown
+    by 4, and the cave knoll. Outside it the vanilla terrain stays and only blends toward the city ground."""
+    w = c.w
+    terrain = {w.id(n) for n in c.BANDS + ["red_sand", "grass_block[snowy=false]", "coarse_dirt", "red_sandstone", "air",
+                                          "dead_bush", "short_dry_grass", "tall_dry_grass", "cave_air"] if n in w.pal}
+    tm = np.zeros(len(w.pal) + 64, bool); tm[list(terrain)] = True
+    stuff = (~tm[w.v]).any(1)
+    X, Z = np.meshgrid(np.arange(c.N), np.arange(c.N), indexing="ij")
+    m = stuff | (np.hypot(X - c.C, Z - c.C) < c.RS + 14)
+    cx, _, cz = info["cave"]["centre"]
+    m |= np.hypot(X - cx, Z - cz) < 24
+    for _ in range(4):
+        m = _grow(m)
+    nat = tm[w.v] & (w.v != w.id("air"))                                  # natural terrain blocks
+    top = np.where(nat.any(1), w.H - 1 - np.argmax(nat[:, ::-1, :], 1), 0) + w.ymin + L.SPEC["towns"][0]["ground_y"]
+    return m, top.astype(np.int32)
+
+def _grow(m):
+    g = m.copy()
+    g[1:] |= m[:-1]; g[:-1] |= m[1:]; g[:, 1:] |= m[:, :-1]; g[:, :-1] |= m[:, 1:]
+    return g
+
+def city_zone(c, info, foot, foot_top, xlim):
+    """inside the footprint: the city's own terrain height. Outside: the height of the nearest footprint edge
+    (spread outward ring by ring), weight fading 1 -> 0 over CITY_BLEND (noisy), so the vanilla badlands
+    come right up to the slums."""
     t = L.SPEC["towns"][0]; half = t["size"] // 2; cx, cz = t["x"], t["z"]
-    R = half + CITY_PAD + BLEND + 40
+    R = half + CITY_BLEND + 40
     x0, z0, x1, z1 = cx - R, cz - R, cx + R, cz + R
     if x1 <= xlim[0] or x0 >= xlim[1]:
         return None
-    w_ = c_world; air = w_.id("air") if "air" in w_.pal else -1
-    solid = w_.v != air                                                  # [x, y, z]
-    top = np.where(solid.any(1), w_.H - 1 - np.argmax(solid[:, ::-1, :], 1), 0) + w_.ymin + t["ground_y"]   # [x, z] world y
-    zz, xx = np.mgrid[z0:z1, x0:x1]
-    bx = np.clip(xx - (cx - half), 0, t["size"] - 1); bz = np.clip(zz - (cz - half), 0, t["size"] - 1)
-    H = top[bx, bz].astype(np.int32)
-    # the box edge has houses/walls on it in places: use the edge's ground level (median of the edge tops) where higher
-    edge = np.concatenate([top[0], top[-1], top[:, 0], top[:, -1]])
-    g = int(np.median(edge)); H = np.where(H > g + 2, g, H)
-    d = np.maximum(np.abs(xx + .5 - cx), np.abs(zz + .5 - cz)) - half
-    d = d + 50 * (_vn(xx, zz, 120.0, 41) - 0.5) + 16 * (_vn(xx, zz, 30.0, 42) - 0.5)
-    w = 1 - smooth(CITY_PAD, CITY_PAD + BLEND, d)
-    z = Zone("city", x0, z0, x1, z1); z.H, z.w, z.floor = H, w.astype(np.float32), np.ones_like(H, bool)
-    print(f"city zone {x1 - x0}x{z1 - z0}, edge ground y {g}", flush=True)
-    return z
+    n = x1 - x0
+    F = np.zeros((n, n), bool); Hc = np.zeros((n, n), np.int32)     # [x, z] in zone coords
+    o = R - half
+    F[o:o + c.N, o:o + c.N] = foot
+    Hc[o:o + c.N, o:o + c.N] = foot_top
+    d = np.where(F, 0, -1).astype(np.int32); H = np.where(F, Hc, 0)
+    known = F.copy(); step = 0
+    while not known.all() and step < CITY_BLEND + 60:
+        step += 1
+        acc = np.zeros_like(H, np.int64); cnt = np.zeros_like(H, np.int32)
+        for sx, sz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+            k = np.roll(np.roll(known, sx, 0), sz, 1); v = np.roll(np.roll(H, sx, 0), sz, 1)
+            acc += np.where(k, v, 0); cnt += k
+        new = ~known & (cnt > 0)
+        H = np.where(new, (acc // np.maximum(cnt, 1)).astype(np.int32), H); d = np.where(new, step, d); known |= new
+    d = np.where(known, d, CITY_BLEND + 60).astype(np.float64)
+    xx, zz = np.meshgrid(np.arange(x0, x1), np.arange(z0, z1), indexing="ij")
+    d = d + 30 * (_vn(xx, zz, 90.0, 41) - 0.5) + 10 * (_vn(xx, zz, 25.0, 42) - 0.5)
+    w = np.where(F, 1.0, 1 - smooth(2, CITY_BLEND, d))
+    zn = Zone("city", x0, z0, x1, z1); zn.H, zn.w, zn.floor = H.T.copy(), w.T.astype(np.float32), np.ones((n, n), bool)
+    print(f"city zone {n}x{n}, footprint {int(foot.sum())} columns", flush=True)
+    return zn
 
 # ------------------------------------------------------------------ chunk helpers
 def chunk_arrays(c):
@@ -325,35 +359,60 @@ def main():
     W = A.AnvilWorld(a.world, cols)
     import world_stamp as WS
     t = L.SPEC["towns"][0]; half = t["size"] // 2
-    city_needed = ("city" in only or "terrain" in only) and xlim[0] < t["x"] + half + CITY_PAD + BLEND + 40 and xlim[1] > t["x"] - half - CITY_PAD - BLEND - 40
+    city_needed = ("city" in only or "terrain" in only) and xlim[0] < t["x"] + half + CITY_BLEND + 40 and xlim[1] > t["x"] - half - CITY_BLEND - 40
     cw = None
     if city_needed:
         import pipeline
         c, info, reach = pipeline.build_all(); L.flatten_wild(c, info); cw = c.w
-    zones = [z for z in ([maze_zone(xlim)] + ([city_zone(cw, xlim)] if cw is not None else [])) if z is not None]
+        foot, foot_top = city_footprint(c, info)
+    zones = [z for z in ([maze_zone(xlim)] + ([city_zone(c, info, foot, foot_top, xlim)] if cw is not None else [])) if z is not None]
     if "terrain" in only and zones:
         pass_zones(W, zones, xlim)
     if "city" in only and cw is not None:
         x0, z0 = t["x"] - half, t["z"] - half
-        WS.stamp_world(W, cw, x0, z0, dy=t["ground_y"], label="Canyon Cliff City"); W.flush()
+        WS.stamp_world(W, cw, x0, z0, dy=t["ground_y"], label="Canyon Cliff City",
+                       mask=np.broadcast_to(foot[:, None, :], cw.v.shape)); W.flush()
+        import castle_trials                    # the keep's secret stair continues down to a real trial chamber
+        castle_trials.build(W); W.flush()
+        x0_, z0_, x1_, z1_ = castle_trials.STAIR_COL
+        SKIP.append((x0_, -64, z0_, x1_, castle_trials.BOX_BOTTOM + 4, z1_))   # the stair rewrote these city cells
     m = L.SPEC["maze"]
     if "hollowmere" in only and xlim[0] < m["x"] + 800 and xlim[1] > m["x"] - 800:
         WS.hollowmere(W); W.flush()
+    # villager job sites / beds we stamped are not in the poi/ files: delete the poi region files under every stamp, so the
+    # game rebuilds them from the blocks when the chunks load (PoiManager.checkConsistencyWithBlocks)
+    gone = 0
+    for (lab, w, dx, dy, dz, mk) in WS.CHECKS:
+        for rx in range(dx >> 9, (dx + w.W - 1 >> 9) + 1):
+            for rz in range(dz >> 9, (dz + w.L - 1 >> 9) + 1):
+                p = os.path.join(a.world, "poi", f"r.{rx}.{rz}.mca")
+                if (cols is None or cols[0] <= rx <= cols[1]) and os.path.exists(p):
+                    os.remove(p); gone += 1
+    print(f"poi files removed (rebuilt by the game): {gone}", flush=True)
     # read-back check of what this stripe stamped (only cells this stripe owns)
     WS.CHECKS[:] = [(lab, w, dx, dy, dz, mk) for (lab, w, dx, dy, dz, mk) in WS.CHECKS]
     bad = verify_owned(a.world, cols, WS)
     print("STAMP CHECK", "OK" if bad == 0 else f"FAILED ({bad} mismatches)", flush=True)
     sys.exit(1 if bad else 0)
 
+SKIP = []                      # world boxes (x0, y0, z0, x1, y1, z1) a later stage rewrote on purpose
+
 def verify_owned(folder, cols, WS, n=3000):
     rng = np.random.default_rng(1); R = A.AnvilWorld(folder); bad = 0
     for label, w, dx, dy, dz, mask in WS.CHECKS:
-        idx = np.argwhere(mask) if mask is not None else np.argwhere(np.ones((w.W, 1, w.L), bool))
+        if mask is not None:
+            cand = np.stack([rng.integers(s_, size=n * 400) for s_ in mask.shape], 1)
+            idx = cand[mask[cand[:, 0], cand[:, 1], cand[:, 2]]]
+        else:
+            idx = np.argwhere(np.ones((w.W, 1, w.L), bool))
         ok = [(x, y, z) for x, y, z in idx[rng.integers(len(idx), size=min(len(idx), n * 6))]
               if cols is None or cols[0] <= (int(x) + dx) >> 9 <= cols[1]][:n]
         miss = 0
         for x, yi, z in ok:
             if mask is None: yi = rng.integers(w.H)
+            wx_, wy_, wz_ = int(x) + dx, int(yi) + w.ymin + dy, int(z) + dz
+            if any(b[0] <= wx_ <= b[3] and b[1] <= wy_ <= b[4] and b[2] <= wz_ <= b[5] for b in SKIP):
+                continue
             want = WS.norm(w.pal[w.v[x, yi, z]]); got = WS.norm(R.get_block(int(x) + dx, int(yi) + w.ymin + dy, int(z) + dz))
             if want != got:
                 miss += 1
