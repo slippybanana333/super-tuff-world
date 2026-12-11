@@ -27,7 +27,10 @@ CHECKS = []      # (label, mc.World, dx, dy, dz, mask) for the read-back check a
 
 def norm(b):
     b = (b or "air").replace("minecraft:", "")
-    n = b.split("[")[0]; return A.RENAMES.get(n, n) + b[len(n):]
+    n = b.split("[")[0]; p = b[len(n):]
+    if p:                                       # property order does not matter
+        p = "[" + ",".join(sorted(p.strip("[]").split(","))) + "]"
+    return A.RENAMES.get(n, n) + p
 
 def verify(folder, n=4000, seed=1):
     """reopen the saved regions and compare random stamped cells with the models"""

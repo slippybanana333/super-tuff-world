@@ -95,8 +95,9 @@ def city_footprint(c, info):
     holding anything that is not plain terrain (roads, the canyon pass, the smugglers' tunnel + cave, wells...), grown
     by 4, and the cave knoll. Outside it the vanilla terrain stays and only blends toward the city ground."""
     w = c.w
-    terrain = {w.id(n) for n in c.BANDS + ["red_sand", "grass_block[snowy=false]", "coarse_dirt", "red_sandstone", "air",
-                                          "dead_bush", "short_dry_grass", "tall_dry_grass", "cave_air"] if n in w.pal}
+    natural = set(n.split("[")[0] for n in c.BANDS) | {"red_sand", "sand", "grass_block", "coarse_dirt", "dirt", "red_sandstone",
+               "sandstone", "air", "cave_air", "cactus", "dead_bush", "short_dry_grass", "tall_dry_grass", "short_grass"}
+    terrain = {i for i, p in enumerate(w.pal) if p.split("[")[0] in natural}
     tm = np.zeros(len(w.pal) + 64, bool); tm[list(terrain)] = True
     stuff = (~tm[w.v]).any(1)
     X, Z = np.meshgrid(np.arange(c.N), np.arange(c.N), indexing="ij")
@@ -105,7 +106,10 @@ def city_footprint(c, info):
     m |= np.hypot(X - cx, Z - cz) < 24
     for _ in range(4):
         m = _grow(m)
-    nat = tm[w.v] & (w.v != w.id("air"))                                  # natural terrain blocks
+    plants = {"air", "cave_air", "cactus", "dead_bush", "short_dry_grass", "tall_dry_grass", "short_grass"}
+    gm = np.zeros(len(w.pal) + 64, bool)
+    gm[[i for i in terrain if w.pal[i].split("[")[0] not in plants]] = True
+    nat = gm[w.v]                                                          # natural ground blocks
     top = np.where(nat.any(1), w.H - 1 - np.argmax(nat[:, ::-1, :], 1), 0) + w.ymin + L.SPEC["towns"][0]["ground_y"]
     return m, top.astype(np.int32)
 
@@ -128,17 +132,23 @@ def city_zone(c, info, foot, foot_top, xlim):
     o = R - half
     F[o:o + c.N, o:o + c.N] = foot
     Hc[o:o + c.N, o:o + c.N] = foot_top
-    d = np.where(F, 0, -1).astype(np.int32); H = np.where(F, Hc, 0)
-    known = F.copy(); step = 0
-    while not known.all() and step < CITY_BLEND + 60:
-        step += 1
-        acc = np.zeros_like(H, np.int64); cnt = np.zeros_like(H, np.int32)
+    # spread outward ring by ring, carrying the nearest footprint cell (-> true straight-line distance, round
+    # contours) and its ground height
+    I, K = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    SX = np.where(F, I, -10**6); SZ = np.where(F, K, -10**6); H = np.where(F, Hc, 0); known = F.copy()
+    for step in range(CITY_BLEND + 60):
+        if known.all(): break
+        best = np.full(H.shape, np.inf); bx = SX.copy(); bz = SZ.copy(); bh = H.copy()
         for sx, sz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
-            k = np.roll(np.roll(known, sx, 0), sz, 1); v = np.roll(np.roll(H, sx, 0), sz, 1)
-            acc += np.where(k, v, 0); cnt += k
-        new = ~known & (cnt > 0)
-        H = np.where(new, (acc // np.maximum(cnt, 1)).astype(np.int32), H); d = np.where(new, step, d); known |= new
-    d = np.where(known, d, CITY_BLEND + 60).astype(np.float64)
+            k = np.roll(np.roll(known, sx, 0), sz, 1)
+            cx_ = np.roll(np.roll(SX, sx, 0), sz, 1); cz_ = np.roll(np.roll(SZ, sx, 0), sz, 1)
+            dd = np.where(k, (I - cx_) ** 2 + (K - cz_) ** 2, np.inf)
+            take = ~known & (dd < best)
+            best = np.where(take, dd, best); bx = np.where(take, cx_, bx); bz = np.where(take, cz_, bz)
+            bh = np.where(take, np.roll(np.roll(H, sx, 0), sz, 1), bh)
+        new = ~known & np.isfinite(best)
+        SX, SZ, H = np.where(new, bx, SX), np.where(new, bz, SZ), np.where(new, bh, H); known |= new
+    d = np.where(known, np.hypot(I - SX, K - SZ), CITY_BLEND + 60)
     xx, zz = np.meshgrid(np.arange(x0, x1), np.arange(z0, z1), indexing="ij")
     d = d + 30 * (_vn(xx, zz, 90.0, 41) - 0.5) + 10 * (_vn(xx, zz, 25.0, 42) - 0.5)
     w = np.where(F, 1.0, 1 - smooth(2, CITY_BLEND, d))

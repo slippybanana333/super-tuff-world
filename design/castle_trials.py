@@ -160,7 +160,14 @@ def rig(v, sp, cfg):
     if any(v.touched(*c) and (passable(v.get(*c)) or c in v.bes) for c in need): return None
     if any(v.touched(x, yf - 2, z) and passable(v.get(x, yf - 2, z)) for (x, z) in hop): return None   # no hopper visible from below
     if any(STAIR_COL[0] <= x <= STAIR_COL[2] and STAIR_COL[1] <= z <= STAIR_COL[3] for (x, _, z) in need): return None
-    return dict(cells=cells, hop=hop, zend=zend, cellar=(cx0, cx1, cz0, cz1, cf), sp=sp, yf=yf, cfg=cfg)
+    # way down to the cellar: a trapdoor in the floor + ladder, at an outermost cell of the last row over the cellar
+    row = [x for (x, z) in cells if z == zmax]
+    shaft = None
+    for x in (sx + 1, sx + 2, sx - 2):
+        if x in row and (x > sx and x == max(row) or x < sx and x == min(row)):
+            shaft = (x, zmax); break
+    if shaft is None: return None
+    return dict(cells=cells, hop=hop, zend=zend, cellar=(cx0, cx1, cz0, cz1, cf), sp=sp, yf=yf, cfg=cfg, shaft=shaft)
 
 def apply_rig(v, r):
     sx, sy, sz = r["sp"]; yf = r["yf"]; cx0, cx1, cz0, cz1, cf = r["cellar"]; zend = r["zend"]
@@ -168,28 +175,35 @@ def apply_rig(v, r):
         v.set(x, yf, z, slab_for(v.get(x, yf, z)) + "[type=bottom,waterlogged=false]")
     for (x, z), f in r["hop"].items():
         v.set(x, yf - 1, z, f"hopper[enabled=true,facing={f}]"); v.set_be(x, yf - 1, z, "minecraft:hopper", {})
-    for y in range(cf + 1, yf - 1):                        # vertical hopper drop through the cellar ceiling
-        v.set(sx, y, zend, "hopper[enabled=true,facing=down]"); v.set_be(sx, y, zend, "minecraft:hopper", {})
     for x in range(cx0 - 1, cx1 + 2):
         for z in range(cz0 - 1, cz1 + 2):
             for y in range(cf - 1, cf + 3):
                 edge = x in (cx0 - 1, cx1 + 1) or z in (cz0 - 1, cz1 + 1) or y in (cf - 1, cf + 2)
                 if (x, y, z) == (sx, cf + 2, zend): continue    # the hopper in the ceiling
                 v.set(x, y, z, ("tuff_bricks" if y == cf - 1 else "polished_tuff") if edge else "air")
+    for y in range(cf + 1, yf - 1):                        # vertical hopper drop through the cellar ceiling into the chest
+        v.set(sx, y, zend, "hopper[enabled=true,facing=down]"); v.set_be(sx, y, zend, "minecraft:hopper", {})
     for (x, z) in ((cx0, cz0), (cx1, cz0), (cx0, cz1), (cx1, cz1)):
         v.set(x, cf + 2, z, BULB)
     v.set(sx, cf, zend, "chest[facing=south,type=left,waterlogged=false]"); v.set_be(sx, cf, zend, "minecraft:chest", {})
     v.set(sx - 1, cf, zend, "chest[facing=south,type=right,waterlogged=false]"); v.set_be(sx - 1, cf, zend, "minecraft:chest", {})
     v.set(sx + 1, cf, zend, "hopper[enabled=true,facing=down]"); v.set_be(sx + 1, cf, zend, "minecraft:hopper", {})   # spare
     v.set(sx + 1, cf, zend, "air"); v.bes.pop((sx + 1, cf, zend), None)
+    lx, lz = r["shaft"]
+    v.bes.pop((lx, yf - 1, lz), None)
+    for y in range(cf, yf):
+        v.set(lx, y, lz, "ladder[facing=north,waterlogged=false]")
+        v.set(lx, y, lz + 1, "polished_tuff" if cf <= y <= cf + 2 else "tuff_bricks")     # ladder backing
+    v.set(lx, yf, lz, "waxed_copper_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")
 
 # ------------------------------------------------------------------ walk check
 def walk(v, start, box, stair_cells):
     """BFS over feet cells (passable feet + head, solid below, steps up/down 1; ladders climb)"""
     x0, y0, z0, x1, y1, z1 = box
-    def solid(x, y, z): return not passable(v.get(x, y, z))
+    pas = lambda b: passable(b) or name(b).endswith(("_door", "trapdoor", "fence_gate"))
+    def solid(x, y, z): return not pas(v.get(x, y, z))
     def ok(x, y, z):
-        return passable(v.get(x, y, z)) and passable(v.get(x, y + 1, z)) and (solid(x, y - 1, z) or name(v.get(x, y, z)) == "ladder" or name(v.get(x, y, z)) == "water")
+        return pas(v.get(x, y, z)) and pas(v.get(x, y + 1, z)) and (solid(x, y - 1, z) or name(v.get(x, y, z)) == "ladder" or name(v.get(x, y, z)) == "water")
     seen = {start}; q = collections.deque([start])
     while q:
         x, y, z = q.popleft()
@@ -199,8 +213,9 @@ def walk(v, start, box, stair_cells):
                 if n in seen or not (x0 <= n[0] <= x1 and y0 <= n[1] <= y1 and z0 <= n[2] <= z1): continue
                 if (dx, dz) == (0, 0) and not (dy == 1 and name(v.get(x, y, z)) in ("ladder", "water")) and not (dy == -1 and not solid(x, y - 1, z)):
                     continue
-                if dy == 1 and not passable(v.get(x, y + 2, z)): continue          # head room to step up
-                if ok(*n) or (dx, dz) == (0, 0) and dy == -1 and passable(v.get(*n)):
+                if dy == 1 and not pas(v.get(x, y + 2, z)): continue          # head room to step up
+                drop = (dx, dz) != (0, 0) and dy == 0 and pas(v.get(*n)) and pas(v.get(n[0], n[1] + 1, n[2]))   # walk off a ledge
+                if ok(*n) or drop or (dx, dz) == (0, 0) and dy == -1 and pas(v.get(*n)):
                     seen.add(n); q.append(n)
     return seen
 
@@ -233,16 +248,16 @@ def design(seed, ccx, ccz, start_y=-20, log=print):
                 cand.append((abs(x + dx - (SX + 2)) + abs(z + dz - (SZ + 2)), (x, y, z), (x + dx, z + dz)))
     cand.sort()
     feets = [r["cellar"][4] for r in rigs]
-    tried = 0
+    tried = 0; rej = collections.Counter()
     for _, T, R in cand:
         if tried >= 8: break
         feet = T[1]
-        bottom = min([feet] + feets)
-        if bottom - 2 <= col_top: continue                          # the spiral would cut into a room below
+        bottom = feet
+        if bottom - 2 <= col_top: rej["col_top"] += 1; continue      # the spiral would cut into a room below
         at = spiral_at(bottom)
         plan = []
-        for f, goal in [(feet, R)] + [(r["cellar"][4], (r["cellar"][1] + 1, r["zend"])) for r in rigs]:
-            if f not in at: plan = None; break
+        for f, goal in [(feet, R)]:
+            if f not in at: plan = None; rej["not_in_spiral"] += 1; break
             _, dvec = door_out(*at[f])
             start = (at[f][0] + dvec[0], at[f][1] + dvec[1])
             best = None
@@ -250,7 +265,7 @@ def design(seed, ccx, ccz, start_y=-20, log=print):
                 p = lpath(start, goal, xf)
                 body = [c for c in p[1:-1] if not (STAIR_COL[0] <= c[0] <= STAIR_COL[2] and STAIR_COL[1] <= c[1] <= STAIR_COL[3])]
                 if clear_path(v, body, f): best = p; break
-            if best is None: plan = None; break
+            if best is None: plan = None; rej["path_blocked"] += 1; break
             plan.append((f, best))
         if not plan: continue
         tried += 1
@@ -273,6 +288,7 @@ def design(seed, ccx, ccz, start_y=-20, log=print):
                     connector=T, stair_bottom=min(at), spawners=len(spawners), spawners_reached=sreach,
                     vaults=len(vaults), vaults_reached=vreach, reach=len(reach))
         return vv, info
+    log(f"  seed {seed} {(ccx, ccz)}: no connector; {len(cand)} candidates, col_top {col_top}, cellar feet {feets}, {dict(rej)}")
     return None
 
 def spiral_at(bottom_feet):
@@ -283,7 +299,13 @@ def spiral_at(bottom_feet):
         if ys < BOX_BOTTOM: at[ys + 1] = (SX + rx, SZ + rz)
     return at
 
+CHOSEN = [(7, (324, 303))]       # found by the full search below (seed, start chunk); tried first so builds are fast
+
 def choose(log=print):
+    for seed, (cx, cz) in CHOSEN:
+        r = design(seed, cx, cz, log=log)
+        if r and r[1]["spawners_reached"] >= 0.8 * r[1]["spawners"]:
+            return r
     for seed in range(1, 200):
         for (dx, dz) in ((4, 0), (-4, 0), (0, 4), (0, -4), (4, 4), (-4, -4), (4, -4), (-4, 4)):
             r = design(seed, (SX + 2 >> 4) + dx, (SZ + 2 >> 4) + dz, log=log)
