@@ -52,6 +52,11 @@ B = {
     "snowy_beach":      ((232, 232, 222), 64, 0, "flat"),
 }
 OCEANS = ("ocean", "deep_ocean", "warm_ocean")
+# full-resolution relief added in fine() (blocks, ridged share 0..1): replaces the old 9-block bump noise
+DETAIL = {"plains": (7, 0), "forest": (12, 0), "birch_forest": (11, 0), "dark_forest": (10, 0), "taiga": (16, .2),
+          "snowy_taiga": (16, .2), "snowy_plains": (6, 0), "ice_spikes": (6, 0), "jagged_peaks": (55, 1), "frozen_peaks": (45, .8),
+          "windswept_hills": (30, .7), "meadow": (12, 0), "cherry_grove": (18, .2), "savanna": (9, 0), "desert": (6, 0),
+          "swamp": (1.5, 0), "mangrove_swamp": (1.2, 0), "jungle": (18, .2), "mushroom_fields": (10, 0)}
 NAMES = list(B)
 BI = {n: i for i, n in enumerate(NAMES)}
 
@@ -264,6 +269,16 @@ def relief(X, Z, fade, ero, mz):
     mh = maze_field(X, Z) if np.max(mz) > 0.01 else 0
     return fade * (outer * (1 - mz) * (plat + spires * ero) + mz * mh + inner * var) - sinkhole(X, Z)
 
+def detail(X, Z, amp, ridge):
+    """natural multi-scale relief: domain-warped fBm (rolling) blended with ridged fBm (mountains); amp in blocks"""
+    if np.max(amp) < 0.05:
+        return 0
+    wx = X + 90 * cfbm(X, Z, 400, 3, 71); wz = Z + 90 * cfbm(X, Z, 400, 3, 72)
+    roll = cfbm(wx, wz, 260, 6, 73)                                   # -1..1, features 260 .. 8 blocks
+    rid = 1 - np.abs(cfbm(wx, wz, 420, 6, 74))
+    rid = rid * rid * 2 - 0.7                                         # sharp crests, wide valleys
+    return amp * ((1 - ridge) * roll * 1.6 + ridge * rid)
+
 def fine(xs, zs):
     """height + biome on any world-coordinate grid (xs, zs 1D) -> arrays [x, z]; bilinear base + full-res relief"""
     fx = np.clip((xs + HALF) / PX - 0.5, 0, N - 1.001); fz = np.clip((zs + HALF) / PX - 0.5, 0, N - 1.001)
@@ -274,8 +289,12 @@ def fine(xs, zs):
         return a[ix][:, iz] * (1 - ax) * (1 - az) + a[ix + 1][:, iz] * ax * (1 - az) + a[ix][:, iz + 1] * (1 - ax) * az + a[ix + 1][:, iz + 1] * ax * az
     X, Z = np.meshgrid(xs, zs, indexing="ij")
     hb, fd, er, mz = bl(G["hb"]), bl(G["fade"]), bl(G["ero"]), bl(G["maze"])
-    h = hb + relief(X, Z, fd, er, mz) + 0.6 * cfbm(X, Z, 9, 1, 50)
-    bio = G["bio"].T[np.round(fx).astype(int)][:, np.round(fz).astype(int)]
+    h0 = hb + relief(X, Z, fd, er, mz)
+    h = h0 + detail(X, Z, bl(G["damp"]), bl(G["dridge"]))
+    h = np.where(h0 >= SEA + 1, np.maximum(h, SEA + 1), h)          # detail never digs dry pits below sea level
+    # organic biome borders: look the biome up at a slightly warped position
+    wfx = np.clip(fx[:, None] + 1.4 * cfbm(X, Z, 70, 3, 61), 0, N - 1); wfz = np.clip(fz[None, :] + 1.4 * cfbm(X, Z, 70, 3, 62), 0, N - 1)
+    bio = G["bio"].T[np.round(wfx).astype(int), np.round(wfz).astype(int)]
     return h.astype(np.float32), bio
 
 G = {}             # base fields kept for fine (1:4, 1:1) sampling
@@ -298,6 +317,7 @@ def build():
     tau = 0.10
     wsum = np.zeros((N, N), np.float32); hl = np.zeros((N, N), np.float32); oc = np.zeros((N, N), np.float32)
     mesa_w = np.zeros((N, N), np.float32); ero_w = np.zeros((N, N), np.float32); mz_w = np.zeros((N, N), np.float32)
+    dam = np.zeros((N, N), np.float32); drg = np.zeros((N, N), np.float32)
     for i, r in enumerate(regs):
         d = np.hypot(wx - r["x"], wz - r["z"]) / r["r"]
         wgt = np.exp(-(d - dmin) / tau)
@@ -311,6 +331,8 @@ def build():
         else:
             n = nroll
         hl += wgt * (base + amp * n); wsum += wgt
+        da, dr = DETAIL.get(r["biome"], (0, 0))
+        dam += wgt * da; drg += wgt * dr
         if r["biome"] in OCEANS:
             oc += wgt
         if r["biome"] in MESA:
@@ -319,6 +341,7 @@ def build():
             ero_w += wgt
         if r.get("maze"):
             mz_w += wgt
+    dam /= wsum; drg /= wsum
     hl /= wsum; oc /= wsum; mesa_w /= wsum; ero_w /= wsum; mz_w /= wsum
     mz_w = smooth(0.25, 0.75, mz_w)
     # world-border sea
@@ -357,16 +380,21 @@ def build():
     h = np.where(sea, np.minimum(h, floor_y), h)
     G["ocean_t"] = t_open
     # town pads: flat ground out to flat_radius (slums edge + 300), then the plateaus may rise
-    tmask = np.zeros((N, N), bool)
+    tmask = np.zeros((N, N), bool); tw = np.ones((N, N), np.float32)
     for t in SPEC["towns"]:
         s2 = t["size"] / 2
         rd = np.hypot(X - t["x"], Z - t["z"])
         fr = t.get("flat_radius", 552)
         h = h + (t["ground_y"] - h) * (1 - smooth(fr, fr + 220, rd))
+        tw = np.minimum(tw, smooth(fr + 60, fr + 400, rd))
         tmask |= (np.abs(X - t["x"]) <= s2) & (np.abs(Z - t["z"]) <= s2)
     # badlands relief (plateaus, hoodoo spires) faded out at coasts and rivers
     fade = mesa_w * smooth(64, 69, h) * smooth(0, 1, (rdist - rwid) / 260)
-    G.update(hb=h.copy(), fade=fade, ero=ero_w, maze=mz_w)
+    # where the fine detail may act: land well above sea, away from rivers/lakes, towns, spawn, maze and badlands
+    spawn_d = np.hypot(X - SPEC["spawn"]["x"], Z - SPEC["spawn"]["z"])
+    dwt = smooth(SEA + 1, SEA + 9, h) * smooth(0.15, 1.0, (rdist - rwid) / bank) * tw * smooth(40, 200, spawn_d) \
+          * (1 - smooth(0.05, 0.4, mz_w)) * (1 - smooth(0.2, 0.6, mesa_w)) * (1 - ocv)
+    G.update(hb=h.copy(), fade=fade, ero=ero_w, maze=mz_w, damp=(dam * dwt).astype(np.float32), dridge=drg)
     h = h + relief(X, Z, fade, ero_w, mz_w)
     sinkm = np.zeros((N, N), bool)
     for t in [SPEC["maze"]]:
