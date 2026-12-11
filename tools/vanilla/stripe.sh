@@ -59,9 +59,14 @@ stop_server() {   # $1 = log file
   grep -E "ERROR|Exception" "$1" | grep -v "Chunky" | head -20 || true
 }
 
-if [ ! -f GEN_DONE ]; then
-  start_server gen.log
-  if [ "$S" = 10 ]; then
+# Generate in 4 z-pieces, restarting the server between them: one 84k-chunk Chunky task in one JVM ran out of heap
+# (stripe 9, Actions run 48722695366) and lost every unsaved chunk.
+NP=4; PZ=$(( 20000 / NP ))
+for k in $(seq 0 $((NP - 1))); do
+  [ -f GEN_DONE_$k ] && continue
+  CZ=$(( -10000 + PZ * k + PZ / 2 )); RZP=$(( PZ / 2 + 16 ))
+  start_server gen$k.log
+  if [ "$S" = 10 ] && [ "$k" = 0 ]; then
     cmd "worldborder center 0 0"; cmd "worldborder set 20000"
     cmd "forceload add 0 0"; sleep 20
     cmd "execute positioned 0 0 0 positioned over motion_blocking_no_leaves run setworldspawn ~ ~ ~"
@@ -70,20 +75,22 @@ if [ ! -f GEN_DONE ]; then
     cmd "locate structure minecraft:stronghold"; cmd "locate structure #minecraft:village"
   fi
   cmd "chunky world minecraft:overworld"; cmd "chunky shape rectangle"
-  cmd "chunky center $CX 0"; cmd "chunky radius $RX $RZ"; cmd "chunky quiet 60"; cmd "chunky start"
+  cmd "chunky center $CX $CZ"; cmd "chunky radius $RX $RZP"; cmd "chunky quiet 60"; cmd "chunky start"
   t0=$(date +%s)
-  until grep -q "Task finished for minecraft:overworld" gen.log; do
+  until grep -q "Task finished for minecraft:overworld" gen$k.log; do
     sleep 60
-    if ! pgrep -f "server.jar nogui" > /dev/null; then tail -60 gen.log; echo "server died"; exit 1; fi
+    if ! pgrep -f "server.jar nogui" > /dev/null; then tail -60 gen$k.log; echo "server died"; exit 1; fi
+    if grep -q "OutOfMemoryError" gen$k.log; then grep -m3 -B2 "OutOfMemoryError" gen$k.log; echo "out of heap"; exit 1; fi
     m=$(( ($(date +%s) - t0) / 60 ))
-    # save as we go: one save of ~80k unsaved chunks at the end ran out of heap (first Actions run)
-    [ $((m % 5)) = 0 ] && cmd "save-all"
-    if [ $((m % 5)) = 0 ]; then grep "\[Chunky\]" gen.log | tail -1 || true; free -g | head -2; fi
+    if [ $((m % 5)) = 0 ]; then cmd "save-all"; grep "\[Chunky\]" gen$k.log | tail -1 || true; free -g | head -2; fi
   done
-  grep "Task finished" gen.log
-  stop_server gen.log
-  touch GEN_DONE
-fi
+  grep "Task finished" gen$k.log
+  stop_server gen$k.log
+  if grep -q "OutOfMemoryError\|Failed to save chunk" gen$k.log; then grep -m3 "OutOfMemoryError\|Failed to save" gen$k.log; echo "chunks lost"; exit 1; fi
+  du -sh world/region
+  touch GEN_DONE_$k
+done
+cp gen0.log gen.log    # the spawn /locate lines for the stripe-10 check
 du -sh world/region; ls world/region | wc -l
 
 # keep only this stripe's own region columns (every chunk in them is fully generated)
@@ -97,6 +104,9 @@ prune() {
   done
 }
 prune
+n=$(ls world/region/r.*.mca | wc -l); mb=$(du -sm world/region | cut -f1)
+echo "region files kept: $n ($mb MB)"
+[ "$n" -ge 80 ] && [ "$mb" -ge 400 ] || { echo "too little terrain saved"; exit 1; }
 
 # our builds (terrain blend around the city + maze, Canyon City, Hollowmere) - only where this stripe owns the regions
 python3 -u "$REPO/design/vanilla_stamp.py" world "--cols=$C0,$C1" 2>&1 | tee stamp.log
