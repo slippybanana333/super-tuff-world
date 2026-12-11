@@ -99,7 +99,7 @@ prune() {
 prune
 
 # our builds (terrain blend around the city + maze, Canyon City, Hollowmere) - only where this stripe owns the regions
-python3 -u "$REPO/design/vanilla_stamp.py" world --cols "$C0,$C1" 2>&1 | tee stamp.log
+python3 -u "$REPO/design/vanilla_stamp.py" world "--cols=$C0,$C1" 2>&1 | tee stamp.log
 
 if [ "$S" = 10 ]; then
   python3 "$REPO/tools/vanilla/level_void.py" world
