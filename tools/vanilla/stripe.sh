@@ -59,9 +59,9 @@ stop_server() {   # $1 = log file
   grep -E "ERROR|Exception" "$1" | grep -v "Chunky" | head -20 || true
 }
 
-# Generate in 4 z-pieces, restarting the server between them: one 84k-chunk Chunky task in one JVM ran out of heap
+# Generate in 5 z-pieces, restarting the server between them: one 84k-chunk Chunky task in one JVM ran out of heap
 # (stripe 9, Actions run 48722695366) and lost every unsaved chunk.
-NP=4; PZ=$(( 20000 / NP ))
+NP=5; PZ=$(( 20000 / NP ))
 for k in $(seq 0 $((NP - 1))); do
   [ -f GEN_DONE_$k ] && continue
   CZ=$(( -10000 + PZ * k + PZ / 2 )); RZP=$(( PZ / 2 + 16 ))
