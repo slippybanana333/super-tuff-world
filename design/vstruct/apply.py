@@ -75,8 +75,8 @@ def main():
         for e in groups[key]:
             if has_start(W, e):
                 stats["skip"] += 1; continue
-            f = B.get(e["id"]) or B.setdefault(e["id"], builder(e["id"]))
             try:
+                f = B.get(e["id"]) or B.setdefault(e["id"], builder(e["id"]))
                 f(cv, e); stats[e["id"]] += 1
             except Exception as ex:
                 fails[e["id"]] += 1

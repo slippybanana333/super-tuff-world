@@ -26,5 +26,11 @@ if [ ! -f "$WORK/STAMPED" ]; then
   grep -q "STAMP CHECK OK" "$WORK/stamp.log" || { log "stamp check failed"; exit 1; }
   touch "$WORK/STAMPED"
 fi
+if [ ! -f "$WORK/STRUCTURES" ]; then
+  log "vanilla structures (resumable: chunks that already hold a start are skipped)"
+  python3 -u vstruct/apply.py "$WORLD" 2>&1 | tee -a "$WORK/structures.log"
+  grep -q "^failed {}" "$WORK/structures.log" || { log "some structures failed (see vstruct_apply.log)"; exit 1; }
+  touch "$WORK/STRUCTURES"
+fi
 python3 "$REPO/tools/finish_level.py" "$WORLD" 71
 log "world ready: $WORLD"

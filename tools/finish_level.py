@@ -1,14 +1,20 @@
 """Finish level.dat after the WorldPainter export.
 python3 tools/finish_level.py <world_dir> [spawn_y]
  - world border: 20000 x 20000 centred on (0, 0) (the edge of the painted world)
- - overworld generator: flat VOID (no layers, the_void biome, no features/structures), so no new terrain is ever
-   generated past the edge; the nether and the end stay vanilla
+ - overworld generator: flat with NO layers (nothing but air is ever generated past the edge), biome plains and the
+   vanilla overworld structure sets as structure_overrides, so eyes of ender and /locate find the structures that
+   design/vstruct wrote into the chunks (their positions follow SEED, written into WorldGenSettings.seed);
+   the nether and the end stay vanilla
  - spawn (0, spawn_y, 0)
  - level.dat is marked as a 1.21 file (DataVersion 3953): WorldPainter writes the pre-1.21.9 fields (SpawnX.., Border..)
    but stamps them 4671, so 1.21.11 would skip its own LegacyWorldBorderFix / WorldSpawnDataFix and ignore them.
    With 3953 the game upgrades the fields itself on first load.
 """
 import sys, os, nbtlib
+SEED = 7346128054301977          # must equal design/vstruct/plan.py SEED (structure positions depend on it)
+STRUCTURE_SETS = ["villages", "desert_pyramids", "igloos", "jungle_temples", "swamp_huts", "pillager_outposts",
+                  "ocean_monuments", "woodland_mansions", "mineshafts", "ruined_portals", "shipwrecks", "ocean_ruins",
+                  "buried_treasures", "strongholds", "trail_ruins", "trial_chambers"]
 from nbtlib import Compound, Int, Double, Long, Byte, String, List
 
 def finish(world, spawn_y=71, size=20000):
@@ -24,8 +30,10 @@ def finish(world, spawn_y=71, size=20000):
     D["BorderSizeLerpTime"] = Long(0)
     ow = D["WorldGenSettings"]["dimensions"]["minecraft:overworld"]
     ow["generator"] = Compound({"type": String("minecraft:flat"), "settings": Compound({
-        "biome": String("minecraft:the_void"), "features": Byte(0), "lakes": Byte(0),
-        "layers": List[Compound]([]), "structure_overrides": List[String]([])})})
+        "biome": String("minecraft:plains"), "features": Byte(0), "lakes": Byte(0),
+        "layers": List[Compound]([]), "structure_overrides": List[String]([String("minecraft:" + s) for s in STRUCTURE_SETS])})})
+    D["WorldGenSettings"]["seed"] = Long(SEED)
+    D["WorldGenSettings"]["generate_features"] = Byte(1)
     D["LevelName"] = String("Super Tuff World")
     f.save(p)
     return D
