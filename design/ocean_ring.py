@@ -9,7 +9,7 @@ import time, numpy as np
 import layout as L
 
 SEA_TOP = 62                    # top water block (vanilla sea level 63)
-COAST = 56                      # blocks of land, measured from the sea, eased down to a beach
+COAST = 120                     # blocks of land, measured from the sea, eased down to a beach
 PAD = COAST + 8
 
 def _box(a, r):
@@ -45,7 +45,8 @@ def ocean_zone(xlim, zlim=(-10000, 10000)):
     bi[deep] = names.index("deep_ocean")
     # coast: share of sea within COAST blocks -> land eases down to a beach (weight 1 at the waterline)
     f = _box(oc, COAST // 2)
-    w = np.where(oc, 1.0, np.clip(f * 2.2, 0, 1) ** 1.5).astype(np.float32)
+    t = np.clip(f * 2.0, 0, 1)
+    w = np.where(oc, 1.0, t * t * (3 - 2 * t)).astype(np.float32)
     H = np.where(oc, H, L.SEA + 1).astype(np.int16)
     z = OceanZone(); z.name = "ocean"; z.x0, z.z0, z.x1, z.z1 = x0, z0, x1, z1
     z.H, z.w, z.oc, z.bi, z.names = H, w, oc, bi, names
@@ -82,6 +83,12 @@ def ocean_chunk(c, cx, cz, oz, VS, stats):
     hv = np.where(g.any(0), 319 - np.argmax(g[::-1], 0), -64)
     hf = np.round(hv + w * (Ht - hv)).astype(np.int32)
     hf = np.where(oc, Ht, hf); hf = np.clip(hf, -58, 318)
+    # columns that already are vanilla sea (water at sea level over a sea floor) keep vanilla's floor, shipwrecks, ruins
+    base_w = np.array([b in ("water", "bubble_column") for b in base])
+    vsea = oc & base_w[arr[SEA_TOP + 64]] & (hv <= SEA_TOP - 4)
+    w = np.where(vsea, 0.0, w); oc = oc & ~vsea
+    if not (w > 0.002).any():
+        return False
     get = lambda y: arr[np.clip(y + 64, 0, 383), np.arange(16)[:, None], np.arange(16)[None, :]]
     stone = pid("stone")
     vt, vs = get(hv), get(hv - 2)
@@ -159,6 +166,18 @@ def ocean_chunk(c, cx, cz, oz, VS, stats):
     stats["chunks"] += 1; stats["cells"] += int(ch.sum())
     return True
 
+SEA_NATIVE = ("ocean", "shipwreck", "buried_treasure", "monument")
+
+def clean_keep_sea(c, oz, VS, stats):
+    """drop land structures the new sea cuts through; sea structures (shipwrecks, ocean ruins, ...) stay"""
+    s = c.get("structures")
+    if s is None or "starts" not in s: return False
+    keep = {k: v for k, v in s["starts"].items() if any(n in str(v.get("id", "")) for n in SEA_NATIVE)}
+    for k in keep: del s["starts"][k]
+    hit = VS.clean_chunk(c, [oz], stats)
+    for k, v in keep.items(): s["starts"][k] = v
+    return hit
+
 def pass_ocean(W, oz, xlim, VS):
     stats = dict(chunks=0, cells=0, starts=0, ents=0, names={})
     t0 = time.time()
@@ -176,7 +195,7 @@ def pass_ocean(W, oz, xlim, VS):
                     c = reg.get(lx, lz)
                     if c is None: continue
                     a = ocean_chunk(c, cx, cz, oz, VS, stats)
-                    b = VS.clean_chunk(c, [oz], stats)
+                    b = clean_keep_sea(c, oz, VS, stats)
                     if a or b: reg.put(lx, lz, c)
                     ec = ereg.get(lx, lz)
                     if VS.clean_entities(ec, [oz], stats): ereg.put(lx, lz, ec)
