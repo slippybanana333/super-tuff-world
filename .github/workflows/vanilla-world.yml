@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 env:
-  TAG: world-v3
+  TAG: world-v4
 concurrency:
   group: vanilla-world
   cancel-in-progress: true

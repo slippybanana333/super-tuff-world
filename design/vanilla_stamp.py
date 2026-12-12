@@ -12,7 +12,8 @@ Steps, in order:
     (structure starts + entities), so no half-buried village and no pillager spawns in the maze.
  3. city: the full Canyon Cliff City box (lib/mesa-town v2), local y 0 = world y ground_y.
  4. hollowmere: the ancient city under the maze centre (world_stamp.hollowmere).
- (after 2) ocean: everything the layout map calls sea becomes deep ocean, so the world is an island again (ocean_ring.py).
+ (after 2) ocean: everything the layout map calls sea becomes deep ocean, so the world is an island again, with vanilla-like ocean
+    biomes, kelp, coral reefs, icebergs, ocean structures and turtles (ocean_ring.py).
 """
 import os, sys, time, math, argparse, numpy as np
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -383,7 +384,8 @@ def main():
         import ocean_ring
         oz = ocean_ring.ocean_zone(xlim)
         if oz is not None:
-            ocean_ring.pass_ocean(W, oz, xlim, sys.modules[__name__]); del oz
+            ocean_ring.pass_ocean(W, oz, xlim, sys.modules[__name__])
+            ocean_ring.pass_structures(W, oz, xlim); del oz
     if "city" in only and cw is not None:
         x0, z0 = t["x"] - half, t["z"] - half
         WS.stamp_world(W, cw, x0, z0, dy=t["ground_y"], label="Canyon Cliff City",
