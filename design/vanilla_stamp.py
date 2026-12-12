@@ -12,6 +12,7 @@ Steps, in order:
     (structure starts + entities), so no half-buried village and no pillager spawns in the maze.
  3. city: the full Canyon Cliff City box (lib/mesa-town v2), local y 0 = world y ground_y.
  4. hollowmere: the ancient city under the maze centre (world_stamp.hollowmere).
+ (after 2) ocean: everything the layout map calls sea becomes deep ocean, so the world is an island again (ocean_ring.py).
 """
 import os, sys, time, math, argparse, numpy as np
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -363,7 +364,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("world"); ap.add_argument("--cols"); ap.add_argument("--only")
     a = ap.parse_args()
     cols = tuple(int(v) for v in a.cols.split(",")) if a.cols else None
-    only = set(a.only.split(",")) if a.only else {"terrain", "city", "hollowmere"}
+    only = set(a.only.split(",")) if a.only else {"terrain", "ocean", "city", "hollowmere"}
     xlim = (cols[0] * 512, cols[1] * 512 + 512) if cols else (-10000, 10000)
     L.build()
     W = A.AnvilWorld(a.world, cols)
@@ -378,6 +379,11 @@ def main():
     zones = [z for z in ([maze_zone(xlim)] + ([city_zone(c, info, foot, foot_top, xlim)] if cw is not None else [])) if z is not None]
     if "terrain" in only and zones:
         pass_zones(W, zones, xlim)
+    if "ocean" in only:                         # the island: the layout map's seas become real ocean (design/ocean_ring.py)
+        import ocean_ring
+        oz = ocean_ring.ocean_zone(xlim)
+        if oz is not None:
+            ocean_ring.pass_ocean(W, oz, xlim, sys.modules[__name__]); del oz
     if "city" in only and cw is not None:
         x0, z0 = t["x"] - half, t["z"] - half
         WS.stamp_world(W, cw, x0, z0, dy=t["ground_y"], label="Canyon Cliff City",

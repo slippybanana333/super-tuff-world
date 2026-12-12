@@ -80,4 +80,6 @@ def build_all():
     X, Z = np.meshgrid(np.arange(W), np.arange(L), indexing="ij")
     CITY_AREA[0] = (np.hypot(X - 300, Z - 300) < 256)[:, None, :]
     CI.STATS["lanterns_added"], CI.STATS["light_blocks_added"] = LG.fix(city.w, CITY_AREA[0], reach, log=lambda m: None)
+    import connect                              # panes/fences/walls connected (pastes and stamps get no block updates)
+    CI.STATS["connections_fixed"] = connect.fix(city.w)
     return city, info, rooms

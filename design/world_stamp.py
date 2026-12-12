@@ -164,6 +164,7 @@ def hollowmere(W):
     import ancient_model as AM, ancient_city_model as AC
     AC.build()
     w = AM.w; m = L.SPEC["maze"]
+    import connect; connect.fix(w)              # panes/fences/walls connected (a stamp gets no block updates)
     plain = {w.id(n) for n in ["bedrock", "deepslate", "tuff", "red_sand", "terracotta", "orange_terracotta", "yellow_terracotta",
                                "white_terracotta", "red_terracotta", "brown_terracotta", "light_gray_terracotta", "smooth_basalt"]}
     isplain = np.zeros(len(w.pal), bool); isplain[list(plain)] = True
